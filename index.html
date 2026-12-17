@@ -421,42 +421,64 @@
        CHI TIẾT TỪNG BƯỚC
        ========================================================================= */
 
-    /* --- Màn mở đầu: Phong bì tình yêu cùng 8 ảnh kỷ niệm --- */
+    /* --- Màn mở đầu: Phong bì tình yêu với 8 ảnh dán trực tiếp trên phong bì --- */
     .env-photos {
-      position: fixed;
+      position: absolute;
       inset: 0;
+      z-index: 5;
       pointer-events: none;
-      overflow: hidden;
     }
 
     .env-photo {
       position: absolute;
-      width: clamp(58px, 15.5vw, 94px);
-      padding: 4px 4px 12px;
-      background: #fffaf5;
-      border: 1px solid rgba(255, 214, 140, 0.72);
-      border-radius: 7px;
-      box-shadow: 0 12px 28px rgba(4, 6, 26, 0.58), 0 0 18px rgba(255, 122, 168, 0.22);
+      width: clamp(46px, 13vw, 66px);
+      padding: 3px 3px 8px;
+      background: #fffdf9;
+      border: 1px solid rgba(255, 200, 132, 0.82);
+      border-radius: 5px;
+      box-shadow: 0 5px 12px rgba(74, 44, 90, 0.24);
       transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
-      animation: envFloat var(--float-dur, 4.4s) ease-in-out var(--float-delay, 0s) infinite;
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
     }
 
-    .step.is-opening .env-photo {
-      transform: translate(-50%, -50%) scale(1.08) rotate(var(--rot, 0deg));
-      opacity: 0.25;
+    /* Miếng băng keo nhỏ xinh dán từng bức ảnh lên mặt phong bì */
+    .env-photo::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      width: 18px;
+      height: 7px;
+      transform: translateX(-50%) rotate(-3deg);
+      border-radius: 2px;
+      background: rgba(255, 182, 205, 0.72);
+      border: 0.5px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 1px 3px rgba(74, 44, 90, 0.14);
+    }
+
+    .step.is-opening .env-photo.is-top {
+      transform: translate(-50%, -95%) scale(0.88) rotate(var(--rot, 0deg));
+      opacity: 0;
+    }
+
+    .step.is-opening .env-photo.is-bottom {
+      transform: translate(-50%, -44%) scale(0.98) rotate(var(--rot, 0deg));
     }
 
     .env-photo-frame {
       position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
-      border-radius: 4px;
+      border-radius: 3px;
       overflow: hidden;
       background: linear-gradient(135deg, #ffe2ed 0%, #fff0d1 100%);
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .env-photo-frame .polaroid-fallback {
+      font-size: 1rem;
     }
 
     .env-photo-frame img {
@@ -474,7 +496,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: clamp(14px, 3vh, 22px);
+      gap: clamp(16px, 3.2vh, 24px);
       text-align: center;
     }
 
@@ -482,14 +504,14 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      width: clamp(260px, 76vw, 400px);
-      height: clamp(220px, 56vw, 310px);
+      width: clamp(300px, 88vw, 460px);
+      height: clamp(240px, 64vw, 350px);
       transform: translate(-50%, -50%);
       border-radius: 50%;
       background: radial-gradient(
         circle,
-        rgba(255, 122, 168, 0.34) 0%,
-        rgba(255, 200, 92, 0.16) 45%,
+        rgba(255, 122, 168, 0.36) 0%,
+        rgba(255, 200, 92, 0.18) 45%,
         rgba(255, 122, 168, 0) 74%
       );
       pointer-events: none;
@@ -498,7 +520,7 @@
 
     .env-heading {
       font-family: var(--font-display);
-      font-size: clamp(1.9rem, 7.6vw, 2.55rem);
+      font-size: clamp(1.95rem, 7.8vw, 2.65rem);
       font-weight: 700;
       color: #fff5e4;
       text-shadow: 0 2px 18px rgba(255, 122, 168, 0.65);
@@ -516,7 +538,7 @@
     }
 
     .envelope-btn:hover {
-      transform: translateY(-4px) scale(1.025);
+      transform: translateY(-4px) scale(1.02);
     }
 
     .envelope-btn:active {
@@ -525,12 +547,12 @@
 
     .envelope {
       position: relative;
-      width: clamp(244px, 68vw, 316px);
-      height: clamp(158px, 44vw, 204px);
-      border-radius: 16px;
+      width: clamp(286px, 84vw, 392px);
+      height: clamp(192px, 56vw, 260px);
+      border-radius: 18px;
       box-shadow:
-        0 24px 54px rgba(3, 5, 22, 0.62),
-        0 0 36px rgba(255, 122, 168, 0.3);
+        0 26px 58px rgba(3, 5, 22, 0.64),
+        0 0 40px rgba(255, 122, 168, 0.32);
       transform-style: preserve-3d;
     }
 
@@ -663,8 +685,8 @@
     .env-seal {
       position: absolute;
       left: 50%;
-      top: 54%;
-      z-index: 5;
+      top: 51%;
+      z-index: 6;
       width: clamp(46px, 12.5vw, 56px);
       height: clamp(46px, 12.5vw, 56px);
       border-radius: 50%;
@@ -1043,12 +1065,12 @@
     /* Điều chỉnh cho màn hình điện thoại thấp */
     @media (max-height: 680px) {
       .env-photo {
-        width: clamp(50px, 13vw, 72px);
-        padding: 3px 3px 9px;
+        width: clamp(42px, 12vw, 56px);
+        padding: 2.5px 2.5px 7px;
       }
       .envelope {
-        width: clamp(220px, 62vw, 270px);
-        height: clamp(142px, 40vw, 174px);
+        width: clamp(264px, 80vw, 340px);
+        height: clamp(176px, 52vw, 224px);
       }
       .polaroid {
         width: clamp(54px, 13vw, 76px);
@@ -1120,7 +1142,6 @@
 
   <!-- ==================== MÀN MỞ ĐẦU: PHONG BÌ TÌNH YÊU ==================== -->
   <section class="step is-active" id="step-0" aria-label="Phong bì bất ngờ buổi sáng">
-    <div class="env-photos" id="env-photos" aria-hidden="true"></div>
     <div class="env-stage">
       <div class="env-glow" aria-hidden="true"></div>
       <p class="env-heading">Có một bức thư buổi sáng…</p>
@@ -1144,6 +1165,8 @@
           <div class="env-flap-wrap">
             <div class="env-flap"></div>
           </div>
+          <!-- 8 tấm ảnh dán trang trí ngay trên mặt phong bì -->
+          <div class="env-photos" id="env-photos"></div>
           <div class="env-seal">💌</div>
         </div>
       </button>
@@ -1794,28 +1817,26 @@
     let envelopeOpened = false;
 
     function initEnvelopePhotos() {
-      // 8 vị trí vòng cung cân đối phía trên và phía dưới quanh phong bì
+      // 8 vị trí dán trang trí cân đối ngay trên mặt phong bì, chừa tâm cho dấu sáp 💌
       const slots = [
-        { x: 14, y: 14, rot: -13 },
-        { x: 38, y: 9, rot: 6 },
-        { x: 62, y: 9, rot: -7 },
-        { x: 86, y: 14, rot: 12 },
-        { x: 14, y: 86, rot: 11 },
-        { x: 38, y: 91, rot: -6 },
-        { x: 62, y: 91, rot: 7 },
-        { x: 86, y: 86, rot: -12 }
+        { x: 12, y: 20, rot: -10, row: 'top' },
+        { x: 32, y: 17, rot: 6, row: 'top' },
+        { x: 68, y: 17, rot: -6, row: 'top' },
+        { x: 88, y: 20, rot: 10, row: 'top' },
+        { x: 12, y: 79, rot: 8, row: 'bottom' },
+        { x: 33, y: 82, rot: -5, row: 'bottom' },
+        { x: 67, y: 82, rot: 5, row: 'bottom' },
+        { x: 88, y: 79, rot: -8, row: 'bottom' }
       ];
 
       const frag = document.createDocumentFragment();
       PHOTOS.slice(0, 8).forEach((src, i) => {
         const slot = slots[i];
         const card = document.createElement('div');
-        card.className = 'env-photo';
+        card.className = `env-photo is-${slot.row}`;
         card.style.left = `${slot.x}%`;
         card.style.top = `${slot.y}%`;
         card.style.setProperty('--rot', `${slot.rot}deg`);
-        card.style.setProperty('--float-dur', `${3.8 + (i % 4) * 0.55}s`);
-        card.style.setProperty('--float-delay', `${-i * 0.45}s`);
 
         const frame = document.createElement('div');
         frame.className = 'env-photo-frame';
