@@ -421,6 +421,288 @@
        CHI TIẾT TỪNG BƯỚC
        ========================================================================= */
 
+    /* --- Màn mở đầu: Phong bì tình yêu cùng 8 ảnh kỷ niệm --- */
+    .env-photos {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .env-photo {
+      position: absolute;
+      width: clamp(58px, 15.5vw, 94px);
+      padding: 4px 4px 12px;
+      background: #fffaf5;
+      border: 1px solid rgba(255, 214, 140, 0.72);
+      border-radius: 7px;
+      box-shadow: 0 12px 28px rgba(4, 6, 26, 0.58), 0 0 18px rgba(255, 122, 168, 0.22);
+      transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+      animation: envFloat var(--float-dur, 4.4s) ease-in-out var(--float-delay, 0s) infinite;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+    }
+
+    .step.is-opening .env-photo {
+      transform: translate(-50%, -50%) scale(1.08) rotate(var(--rot, 0deg));
+      opacity: 0.25;
+    }
+
+    .env-photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 4px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffe2ed 0%, #fff0d1 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .env-photo-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .env-stage {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(14px, 3vh, 22px);
+      text-align: center;
+    }
+
+    .env-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: clamp(260px, 76vw, 400px);
+      height: clamp(220px, 56vw, 310px);
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(255, 122, 168, 0.34) 0%,
+        rgba(255, 200, 92, 0.16) 45%,
+        rgba(255, 122, 168, 0) 74%
+      );
+      pointer-events: none;
+      animation: sunGlow 4.2s ease-in-out infinite;
+    }
+
+    .env-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 7.6vw, 2.55rem);
+      font-weight: 700;
+      color: #fff5e4;
+      text-shadow: 0 2px 18px rgba(255, 122, 168, 0.65);
+      line-height: 1.2;
+    }
+
+    .envelope-btn {
+      position: relative;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      perspective: 960px;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-btn:hover {
+      transform: translateY(-4px) scale(1.025);
+    }
+
+    .envelope-btn:active {
+      transform: scale(0.97);
+    }
+
+    .envelope {
+      position: relative;
+      width: clamp(244px, 68vw, 316px);
+      height: clamp(158px, 44vw, 204px);
+      border-radius: 16px;
+      box-shadow:
+        0 24px 54px rgba(3, 5, 22, 0.62),
+        0 0 36px rgba(255, 122, 168, 0.3);
+      transform-style: preserve-3d;
+    }
+
+    /* Mặt sau bên trong phong bì */
+    .env-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: linear-gradient(165deg, #f9d5e2 0%, #f2b7cc 100%);
+      border: 1.5px solid rgba(255, 232, 186, 0.72);
+    }
+
+    /* Tờ thư kem nằm bên trong, trượt nhẹ lên khi mở */
+    .env-letter {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      top: 10%;
+      bottom: 10%;
+      border-radius: 11px;
+      background: linear-gradient(180deg, #fffdf9 0%, #fff4f8 100%);
+      border: 1px solid rgba(255, 195, 125, 0.7);
+      box-shadow: 0 6px 18px rgba(74, 44, 90, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      gap: 4px;
+      z-index: 2;
+      transform: translateY(0);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+    }
+
+    .env-letter::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 7px;
+      border: 1px dashed rgba(255, 122, 168, 0.45);
+      pointer-events: none;
+    }
+
+    .env-letter-heart {
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+
+    .env-letter-text {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 4.8vw, 1.55rem);
+      font-weight: 700;
+      color: var(--pink-deep);
+    }
+
+    .step.is-opening .env-letter {
+      transform: translateY(-48%);
+    }
+
+    /* Các nếp gấp mặt trước của phong bì */
+    .env-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .env-fold-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #fff4f8 0%, #ffdbe8 100%);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+    }
+
+    .env-fold-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #fff0f5 0%, #ffd5e4 100%);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+    }
+
+    .env-fold-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #ffe7f0 0%, #fff9fb 100%);
+      clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+      filter: drop-shadow(0 -2px 4px rgba(74, 44, 90, 0.09));
+    }
+
+    /* Viền ánh kim tinh tế quanh thân phong bì */
+    .env-pocket::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      border: 1.5px solid rgba(255, 224, 158, 0.72);
+    }
+
+    /* Nắp tam giác phía trên mở 3D */
+    .env-flap-wrap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      z-index: 4;
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s linear 0.22s;
+      filter: drop-shadow(0 6px 10px rgba(74, 44, 90, 0.2));
+      pointer-events: none;
+    }
+
+    .env-flap {
+      width: 100%;
+      height: 100%;
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+      background: linear-gradient(180deg, #fffafc 0%, #ffe0ec 65%, #ffc9dd 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    .step.is-opening .env-flap-wrap {
+      transform: rotateX(-168deg);
+      z-index: 1;
+    }
+
+    /* Dấu sáp trái tim niêm phong ở giữa nắp phong bì */
+    .env-seal {
+      position: absolute;
+      left: 50%;
+      top: 54%;
+      z-index: 5;
+      width: clamp(46px, 12.5vw, 56px);
+      height: clamp(46px, 12.5vw, 56px);
+      border-radius: 50%;
+      background: radial-gradient(circle at 34% 28%, #ffacc8 0%, #ff5c94 52%, #c92a63 100%);
+      border: 2px solid rgba(255, 228, 165, 0.88);
+      box-shadow:
+        0 6px 16px rgba(130, 18, 62, 0.45),
+        inset 0 2px 4px rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1.2rem, 3.8vw, 1.45rem);
+      transform: translate(-50%, -50%);
+      animation: sealPulse 2s ease-in-out infinite;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      pointer-events: none;
+    }
+
+    .step.is-opening .env-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.4);
+    }
+
+    .env-hint {
+      display: inline-block;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 232, 186, 0.38);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-size: clamp(0.86rem, 3.3vw, 0.96rem);
+      font-weight: 500;
+      color: #fff6fa;
+      box-shadow: 0 8px 22px rgba(3, 5, 22, 0.3);
+      animation: btnPulse 2.4s ease-in-out infinite;
+    }
+
     /* --- Bước 1: Báo thức --- */
     .bell-icon {
       display: inline-block;
@@ -748,8 +1030,26 @@
       50% { opacity: 0; }
     }
 
+    @keyframes envFloat {
+      0%, 100% { transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) translateY(0px); }
+      50% { transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) translateY(-6px); }
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.08); }
+    }
+
     /* Điều chỉnh cho màn hình điện thoại thấp */
     @media (max-height: 680px) {
+      .env-photo {
+        width: clamp(50px, 13vw, 72px);
+        padding: 3px 3px 9px;
+      }
+      .envelope {
+        width: clamp(220px, 62vw, 270px);
+        height: clamp(142px, 40vw, 174px);
+      }
       .polaroid {
         width: clamp(54px, 13vw, 76px);
         padding: 4px 4px 12px;
@@ -818,8 +1118,41 @@
     🔊
   </button>
 
+  <!-- ==================== MÀN MỞ ĐẦU: PHONG BÌ TÌNH YÊU ==================== -->
+  <section class="step is-active" id="step-0" aria-label="Phong bì bất ngờ buổi sáng">
+    <div class="env-photos" id="env-photos" aria-hidden="true"></div>
+    <div class="env-stage">
+      <div class="env-glow" aria-hidden="true"></div>
+      <p class="env-heading">Có một bức thư buổi sáng…</p>
+      <button
+        type="button"
+        class="envelope-btn"
+        id="btn-open-envelope"
+        aria-label="Mở phong bì buổi sáng"
+      >
+        <div class="envelope" aria-hidden="true">
+          <div class="env-back"></div>
+          <div class="env-letter">
+            <span class="env-letter-heart">💗</span>
+            <span class="env-letter-text">Gửi cô bé của tui</span>
+          </div>
+          <div class="env-pocket">
+            <div class="env-fold-left"></div>
+            <div class="env-fold-right"></div>
+            <div class="env-fold-bottom"></div>
+          </div>
+          <div class="env-flap-wrap">
+            <div class="env-flap"></div>
+          </div>
+          <div class="env-seal">💌</div>
+        </div>
+      </button>
+      <p class="env-hint">✨ Chạm vào phong bì để mở nha cô bé ✨</p>
+    </div>
+  </section>
+
   <!-- ==================== BƯỚC 1: BÁO THỨC ==================== -->
-  <section class="step is-active" id="step-1" aria-label="Báo thức buổi sáng">
+  <section class="step" id="step-1" aria-label="Báo thức buổi sáng">
     <div class="card card-night">
       <div class="bell-icon" aria-hidden="true">🔔</div>
       <div class="alarm-clock" id="alarm-clock" aria-label="Đồng hồ báo thức">06:00</div>
@@ -1420,6 +1753,7 @@
        TIỆN ÍCH CHUYỂN BƯỚC & TẠO SAO ĐÊM
        ========================================================================= */
     const steps = {
+      0: document.getElementById('step-0'),
       1: document.getElementById('step-1'),
       2: document.getElementById('step-2'),
       3: document.getElementById('step-3'),
@@ -1454,7 +1788,78 @@
     }
 
     /* =========================================================================
-       BƯỚC 1 -> BƯỚC 2: TẮT BÁO THỨC, ĐÓN BÌNH MINH & PHÁT TIẾNG CHIM
+       MÀN MỞ ĐẦU (BƯỚC 0): PHONG BÌ CÙNG 8 ẢNH KỶ NIỆM -> BƯỚC 1: BÁO THỨC
+       ========================================================================= */
+    const envPhotosEl = document.getElementById('env-photos');
+    let envelopeOpened = false;
+
+    function initEnvelopePhotos() {
+      // 8 vị trí vòng cung cân đối phía trên và phía dưới quanh phong bì
+      const slots = [
+        { x: 14, y: 14, rot: -13 },
+        { x: 38, y: 9, rot: 6 },
+        { x: 62, y: 9, rot: -7 },
+        { x: 86, y: 14, rot: 12 },
+        { x: 14, y: 86, rot: 11 },
+        { x: 38, y: 91, rot: -6 },
+        { x: 62, y: 91, rot: 7 },
+        { x: 86, y: 86, rot: -12 }
+      ];
+
+      const frag = document.createDocumentFragment();
+      PHOTOS.slice(0, 8).forEach((src, i) => {
+        const slot = slots[i];
+        const card = document.createElement('div');
+        card.className = 'env-photo';
+        card.style.left = `${slot.x}%`;
+        card.style.top = `${slot.y}%`;
+        card.style.setProperty('--rot', `${slot.rot}deg`);
+        card.style.setProperty('--float-dur', `${3.8 + (i % 4) * 0.55}s`);
+        card.style.setProperty('--float-delay', `${-i * 0.45}s`);
+
+        const frame = document.createElement('div');
+        frame.className = 'env-photo-frame';
+
+        const fallback = document.createElement('span');
+        fallback.className = 'polaroid-fallback';
+        fallback.textContent = '💗';
+        frame.appendChild(fallback);
+
+        if (src && typeof src === 'string' && src.trim()) {
+          const img = document.createElement('img');
+          img.alt = `Ảnh kỷ niệm ${i + 1}`;
+          img.decoding = 'async';
+          img.addEventListener('error', () => {
+            img.style.display = 'none';
+          });
+          img.src = src.trim();
+          frame.appendChild(img);
+        }
+
+        card.appendChild(frame);
+        frag.appendChild(card);
+      });
+      envPhotosEl.appendChild(frag);
+    }
+
+    document.getElementById('btn-open-envelope').addEventListener('click', () => {
+      if (envelopeOpened) return;
+      envelopeOpened = true;
+
+      // Chạm mở phong bì đồng thời mở khóa âm thanh trình duyệt và phát nhạc báo thức ngay
+      AudioManager.startAlarm();
+      audioToggleBtn.classList.add('is-visible');
+
+      steps[0].classList.add('is-opening');
+      ParticleFX.burstCenter(36);
+
+      setTimeout(() => {
+        showStep(1);
+      }, prefersReducedMotion ? 180 : 820);
+    });
+
+    /* =========================================================================
+       BƯỚC 1 -> BƯỚC 2: TẮT BÁO THỨC, ĐÓN BÌNH MINH & PHÁT NHẠC PIANO
        ========================================================================= */
     const alarmClockEl = document.getElementById('alarm-clock');
     const audioToggleBtn = document.getElementById('audio-toggle');
@@ -1842,12 +2247,11 @@
       });
     }
 
-    // Khởi tạo bầu trời sao, đồng hồ báo thức, nhạc báo thức và tải trước ảnh
+    // Khởi tạo bầu trời sao, phong bì 8 ảnh, đồng hồ báo thức theo giờ hiện tại và tải trước ảnh
     initStars();
+    initEnvelopePhotos();
     initAlarmClock();
     preloadPhotos();
-    audioToggleBtn.classList.add('is-visible');
-    AudioManager.startAlarm();
   </script>
 </body>
 </html>
