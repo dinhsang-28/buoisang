@@ -421,75 +421,7 @@
        CHI TIẾT TỪNG BƯỚC
        ========================================================================= */
 
-    /* --- Màn mở đầu: Phong bì tình yêu với 8 ảnh dán trực tiếp trên phong bì --- */
-    .env-photos {
-      position: absolute;
-      inset: 0;
-      z-index: 5;
-      pointer-events: none;
-    }
-
-    .env-photo {
-      position: absolute;
-      width: clamp(46px, 13vw, 66px);
-      padding: 3px 3px 8px;
-      background: #fffdf9;
-      border: 1px solid rgba(255, 200, 132, 0.82);
-      border-radius: 5px;
-      box-shadow: 0 5px 12px rgba(74, 44, 90, 0.24);
-      transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
-    }
-
-    /* Miếng băng keo nhỏ xinh dán từng bức ảnh lên mặt phong bì */
-    .env-photo::before {
-      content: "";
-      position: absolute;
-      top: -4px;
-      left: 50%;
-      width: 18px;
-      height: 7px;
-      transform: translateX(-50%) rotate(-3deg);
-      border-radius: 2px;
-      background: rgba(255, 182, 205, 0.72);
-      border: 0.5px solid rgba(255, 255, 255, 0.65);
-      box-shadow: 0 1px 3px rgba(74, 44, 90, 0.14);
-    }
-
-    .step.is-opening .env-photo.is-top {
-      transform: translate(-50%, -95%) scale(0.88) rotate(var(--rot, 0deg));
-      opacity: 0;
-    }
-
-    .step.is-opening .env-photo.is-bottom {
-      transform: translate(-50%, -44%) scale(0.98) rotate(var(--rot, 0deg));
-    }
-
-    .env-photo-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 3px;
-      overflow: hidden;
-      background: linear-gradient(135deg, #ffe2ed 0%, #fff0d1 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .env-photo-frame .polaroid-fallback {
-      font-size: 1rem;
-    }
-
-    .env-photo-frame img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
+    /* --- Màn mở đầu: Phong bì tình yêu ghép 8 ảnh phủ kín mặt bì thư --- */
     .env-stage {
       position: relative;
       z-index: 2;
@@ -504,8 +436,8 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      width: clamp(300px, 88vw, 460px);
-      height: clamp(240px, 64vw, 350px);
+      width: clamp(310px, 90vw, 480px);
+      height: clamp(245px, 66vw, 360px);
       transform: translate(-50%, -50%);
       border-radius: 50%;
       background: radial-gradient(
@@ -547,20 +479,56 @@
 
     .envelope {
       position: relative;
-      width: clamp(286px, 84vw, 392px);
-      height: clamp(192px, 56vw, 260px);
+      width: clamp(296px, 86vw, 412px);
+      height: clamp(192px, 56vw, 266px);
       border-radius: 18px;
       box-shadow:
-        0 26px 58px rgba(3, 5, 22, 0.64),
-        0 0 40px rgba(255, 122, 168, 0.32);
+        0 26px 58px rgba(3, 5, 22, 0.65),
+        0 0 42px rgba(255, 122, 168, 0.34);
       transform-style: preserve-3d;
+    }
+
+    /* Lưới 4x2 ghép 8 bức ảnh phủ kín 100% bề mặt phong bì */
+    .env-photo-grid {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 2px;
+      background: rgba(255, 240, 245, 0.92);
+    }
+
+    .env-grid-cell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffe2ed 0%, #fff0d1 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .env-grid-cell .polaroid-fallback {
+      font-size: 1.35rem;
+    }
+
+    .env-grid-cell img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
     }
 
     /* Mặt sau bên trong phong bì */
     .env-back {
       position: absolute;
       inset: 0;
-      border-radius: 16px;
+      border-radius: 18px;
       background: linear-gradient(165deg, #f9d5e2 0%, #f2b7cc 100%);
       border: 1.5px solid rgba(255, 232, 186, 0.72);
     }
@@ -572,10 +540,10 @@
       right: 7%;
       top: 10%;
       bottom: 10%;
-      border-radius: 11px;
+      border-radius: 12px;
       background: linear-gradient(180deg, #fffdf9 0%, #fff4f8 100%);
-      border: 1px solid rgba(255, 195, 125, 0.7);
-      box-shadow: 0 6px 18px rgba(74, 44, 90, 0.16);
+      border: 1px solid rgba(255, 195, 125, 0.75);
+      box-shadow: 0 8px 22px rgba(74, 44, 90, 0.22);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -597,13 +565,13 @@
     }
 
     .env-letter-heart {
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       line-height: 1;
     }
 
     .env-letter-text {
       font-family: var(--font-display);
-      font-size: clamp(1.25rem, 4.8vw, 1.55rem);
+      font-size: clamp(1.3rem, 5vw, 1.65rem);
       font-weight: 700;
       color: var(--pink-deep);
     }
@@ -612,68 +580,58 @@
       transform: translateY(-48%);
     }
 
-    /* Các nếp gấp mặt trước của phong bì */
+    /* Thân dưới & 2 bên của phong bì phủ kín 8 ảnh, cắt chừa khe chữ V để thư trượt lên */
     .env-pocket {
       position: absolute;
       inset: 0;
-      border-radius: 16px;
+      border-radius: 18px;
       overflow: hidden;
       z-index: 3;
       pointer-events: none;
+      clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
     }
 
-    .env-fold-left {
+    /* Lớp phủ bóng nhẹ & đường nếp gấp ánh kim để 8 ảnh vẫn hiện rõ dáng phong bì */
+    .env-sheen-pocket {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, #fff4f8 0%, #ffdbe8 100%);
-      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      background:
+        linear-gradient(180deg, rgba(74, 44, 90, 0.08) 0%, rgba(255, 240, 246, 0.12) 100%);
+      pointer-events: none;
     }
 
-    .env-fold-right {
+    .env-creases {
       position: absolute;
       inset: 0;
-      background: linear-gradient(225deg, #fff0f5 0%, #ffd5e4 100%);
-      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
     }
 
-    .env-fold-bottom {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, #ffe7f0 0%, #fff9fb 100%);
-      clip-path: polygon(0 100%, 50% 44%, 100% 100%);
-      filter: drop-shadow(0 -2px 4px rgba(74, 44, 90, 0.09));
-    }
-
-    /* Viền ánh kim tinh tế quanh thân phong bì */
-    .env-pocket::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 16px;
-      border: 1.5px solid rgba(255, 224, 158, 0.72);
-    }
-
-    /* Nắp tam giác phía trên mở 3D */
+    /* Nắp tam giác phía trên cũng in liền mạch 8 ảnh và bật mở 3D */
     .env-flap-wrap {
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 58%;
+      inset: 0;
       z-index: 4;
       transform-origin: top center;
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s linear 0.22s;
-      filter: drop-shadow(0 6px 10px rgba(74, 44, 90, 0.2));
+      filter: drop-shadow(0 6px 10px rgba(30, 12, 42, 0.34));
       pointer-events: none;
     }
 
     .env-flap {
-      width: 100%;
-      height: 100%;
-      border-top-left-radius: 16px;
-      border-top-right-radius: 16px;
-      background: linear-gradient(180deg, #fffafc 0%, #ffe0ec 65%, #ffc9dd 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      clip-path: polygon(0 0, 100% 0, 50% 56%);
+    }
+
+    .env-sheen-flap {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 198, 220, 0.14) 100%);
+      pointer-events: none;
     }
 
     .step.is-opening .env-flap-wrap {
@@ -681,11 +639,22 @@
       z-index: 1;
     }
 
+    /* Viền ánh kim bao quanh toàn bộ bì thư 8 ảnh */
+    .env-frame-border {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      border: 2px solid rgba(255, 224, 158, 0.85);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.38);
+      z-index: 5;
+      pointer-events: none;
+    }
+
     /* Dấu sáp trái tim niêm phong ở giữa nắp phong bì */
     .env-seal {
       position: absolute;
       left: 50%;
-      top: 51%;
+      top: 55%;
       z-index: 6;
       width: clamp(46px, 12.5vw, 56px);
       height: clamp(46px, 12.5vw, 56px);
@@ -1064,13 +1033,9 @@
 
     /* Điều chỉnh cho màn hình điện thoại thấp */
     @media (max-height: 680px) {
-      .env-photo {
-        width: clamp(42px, 12vw, 56px);
-        padding: 2.5px 2.5px 7px;
-      }
       .envelope {
-        width: clamp(264px, 80vw, 340px);
-        height: clamp(176px, 52vw, 224px);
+        width: clamp(270px, 82vw, 356px);
+        height: clamp(176px, 52vw, 228px);
       }
       .polaroid {
         width: clamp(54px, 13vw, 76px);
@@ -1157,16 +1122,26 @@
             <span class="env-letter-heart">💗</span>
             <span class="env-letter-text">Gửi cô bé của tui</span>
           </div>
+          <!-- Thân phong bì ghép kín 8 ảnh + đường nếp gấp ánh kim -->
           <div class="env-pocket">
-            <div class="env-fold-left"></div>
-            <div class="env-fold-right"></div>
-            <div class="env-fold-bottom"></div>
+            <div class="env-photo-grid" id="env-grid-pocket"></div>
+            <div class="env-sheen-pocket"></div>
+            <svg class="env-creases" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <polyline points="0,100 50,48 100,100" fill="none" stroke="rgba(255,236,196,0.72)" stroke-width="0.9" />
+              <polyline points="0,0 50,56 100,0" fill="none" stroke="rgba(255,244,224,0.85)" stroke-width="1.1" />
+            </svg>
           </div>
+          <!-- Nắp tam giác in liền mạch 8 ảnh và bật mở 3D khi chạm -->
           <div class="env-flap-wrap">
-            <div class="env-flap"></div>
+            <div class="env-flap">
+              <div class="env-photo-grid" id="env-grid-flap"></div>
+              <div class="env-sheen-flap"></div>
+              <svg class="env-creases" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <polyline points="0,0 50,56 100,0" fill="none" stroke="rgba(255,234,186,0.92)" stroke-width="1.35" />
+              </svg>
+            </div>
           </div>
-          <!-- 8 tấm ảnh dán trang trí ngay trên mặt phong bì -->
-          <div class="env-photos" id="env-photos"></div>
+          <div class="env-frame-border"></div>
           <div class="env-seal">💌</div>
         </div>
       </button>
@@ -1811,40 +1786,21 @@
     }
 
     /* =========================================================================
-       MÀN MỞ ĐẦU (BƯỚC 0): PHONG BÌ CÙNG 8 ẢNH KỶ NIỆM -> BƯỚC 1: BÁO THỨC
+       MÀN MỞ ĐẦU (BƯỚC 0): PHONG BÌ PHỦ KÍN 8 ẢNH -> BƯỚC 1: BÁO THỨC
        ========================================================================= */
-    const envPhotosEl = document.getElementById('env-photos');
     let envelopeOpened = false;
 
-    function initEnvelopePhotos() {
-      // 8 vị trí dán trang trí cân đối ngay trên mặt phong bì, chừa tâm cho dấu sáp 💌
-      const slots = [
-        { x: 12, y: 20, rot: -10, row: 'top' },
-        { x: 32, y: 17, rot: 6, row: 'top' },
-        { x: 68, y: 17, rot: -6, row: 'top' },
-        { x: 88, y: 20, rot: 10, row: 'top' },
-        { x: 12, y: 79, rot: 8, row: 'bottom' },
-        { x: 33, y: 82, rot: -5, row: 'bottom' },
-        { x: 67, y: 82, rot: 5, row: 'bottom' },
-        { x: 88, y: 79, rot: -8, row: 'bottom' }
-      ];
-
+    function buildEnvelopePhotoGrid(container) {
+      if (!container) return;
       const frag = document.createDocumentFragment();
       PHOTOS.slice(0, 8).forEach((src, i) => {
-        const slot = slots[i];
-        const card = document.createElement('div');
-        card.className = `env-photo is-${slot.row}`;
-        card.style.left = `${slot.x}%`;
-        card.style.top = `${slot.y}%`;
-        card.style.setProperty('--rot', `${slot.rot}deg`);
-
-        const frame = document.createElement('div');
-        frame.className = 'env-photo-frame';
+        const cell = document.createElement('div');
+        cell.className = 'env-grid-cell';
 
         const fallback = document.createElement('span');
         fallback.className = 'polaroid-fallback';
         fallback.textContent = '💗';
-        frame.appendChild(fallback);
+        cell.appendChild(fallback);
 
         if (src && typeof src === 'string' && src.trim()) {
           const img = document.createElement('img');
@@ -1854,13 +1810,18 @@
             img.style.display = 'none';
           });
           img.src = src.trim();
-          frame.appendChild(img);
+          cell.appendChild(img);
         }
 
-        card.appendChild(frame);
-        frag.appendChild(card);
+        frag.appendChild(cell);
       });
-      envPhotosEl.appendChild(frag);
+      container.appendChild(frag);
+    }
+
+    function initEnvelopePhotos() {
+      // Ghép cùng lưới 4x2 phủ kín cả thân phong bì lẫn nắp tam giác để mở 3D liền mạch
+      buildEnvelopePhotoGrid(document.getElementById('env-grid-pocket'));
+      buildEnvelopePhotoGrid(document.getElementById('env-grid-flap'));
     }
 
     document.getElementById('btn-open-envelope').addEventListener('click', () => {
