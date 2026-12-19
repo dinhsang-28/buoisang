@@ -84,7 +84,38 @@
       opacity: 1;
     }
 
-    /* Bầu trời sao cho Bước 1 */
+    /* --- Nền bầu trời cho 3 khung giờ mới: Trưa / Chiều / Tối --- */
+    body.theme-noon .sky-night {
+      background: linear-gradient(180deg, #1b86ea 0%, #60c2ff 54%, #d9f4ff 100%);
+    }
+    body.theme-noon .sky-dawn {
+      background: linear-gradient(180deg, #1592f7 0%, #66ceff 50%, #fff4c4 100%);
+    }
+    body.theme-noon .sky-day {
+      background: linear-gradient(180deg, #2ba2ff 0%, #87dcff 52%, #fff7d1 100%);
+    }
+
+    body.theme-afternoon .sky-night {
+      background: linear-gradient(180deg, #566fc2 0%, #c685b2 42%, #ffae7b 78%, #ffe0a3 100%);
+    }
+    body.theme-afternoon .sky-dawn {
+      background: linear-gradient(180deg, #5a4896 0%, #e0728f 44%, #ffa463 78%, #ffe19c 100%);
+    }
+    body.theme-afternoon .sky-day {
+      background: linear-gradient(180deg, #43377a 0%, #d4658c 45%, #ff9369 76%, #ffd28a 100%);
+    }
+
+    body.theme-evening .sky-night {
+      background: linear-gradient(180deg, #060921 0%, #121847 55%, #242058 100%);
+    }
+    body.theme-evening .sky-dawn {
+      background: linear-gradient(180deg, #090e2e 0%, #1c2259 50%, #3a2a69 86%, #59356e 100%);
+    }
+    body.theme-evening .sky-day {
+      background: linear-gradient(180deg, #0c1238 0%, #232766 52%, #473275 85%, #693f7a 100%);
+    }
+
+    /* Bầu trời sao */
     .stars {
       position: fixed;
       inset: 0;
@@ -96,6 +127,23 @@
     body.phase-dawn .stars,
     body.phase-day .stars {
       opacity: 0;
+    }
+
+    body.theme-noon .stars {
+      opacity: 0 !important;
+    }
+
+    body.theme-afternoon .stars {
+      opacity: 0.14;
+    }
+    body.theme-afternoon.phase-day .stars {
+      opacity: 0.36;
+    }
+
+    body.theme-evening .stars,
+    body.theme-evening.phase-dawn .stars,
+    body.theme-evening.phase-day .stars {
+      opacity: 1;
     }
 
     .star {
@@ -128,6 +176,195 @@
     body.phase-day .sun-wrap {
       transform: translate(-50%, -56vh) scale(0.86);
       opacity: 0.95;
+    }
+
+    /* Tia nắng xoay dịu cho giao diện Buổi trưa */
+    .sun-rays {
+      position: absolute;
+      inset: -72%;
+      border-radius: 50%;
+      opacity: 0;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 245, 195, 0.28) 0deg 10deg,
+        rgba(255, 245, 195, 0) 10deg 24deg
+      );
+      mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.85) 18%, rgba(0, 0, 0, 0) 70%);
+      -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.85) 18%, rgba(0, 0, 0, 0) 70%);
+      animation: spinRays 26s linear infinite;
+      transition: opacity 1.8s ease;
+    }
+
+    /* Vị trí & sắc thái mặt trời theo từng khung giờ */
+    body.theme-noon .sun-wrap {
+      left: 50%;
+      top: 6%;
+      bottom: auto;
+      width: clamp(148px, 34vw, 210px);
+      height: clamp(148px, 34vw, 210px);
+      transform: translate(-50%, 0) scale(0.92);
+      opacity: 0.92;
+    }
+    body.theme-noon.phase-dawn .sun-wrap,
+    body.theme-noon.phase-day .sun-wrap {
+      transform: translate(-50%, -2vh) scale(1.04);
+      opacity: 1;
+    }
+    body.theme-noon .sun-rays {
+      opacity: 0.95;
+    }
+    body.theme-noon .sun-core {
+      background: radial-gradient(
+        circle at 50% 45%,
+        #ffffff 0%,
+        #fff4b8 42%,
+        #ffd452 78%,
+        #ffb347 100%
+      );
+      box-shadow: 0 0 65px rgba(255, 224, 110, 0.95);
+    }
+
+    body.theme-afternoon .sun-wrap {
+      left: 74%;
+      top: 16%;
+      bottom: auto;
+      width: clamp(165px, 40vw, 245px);
+      height: clamp(165px, 40vw, 245px);
+      transform: translate(-50%, 0) scale(0.92);
+      opacity: 0.88;
+    }
+    body.theme-afternoon.phase-dawn .sun-wrap {
+      transform: translate(-50%, 10vh) scale(1);
+      opacity: 0.96;
+    }
+    body.theme-afternoon.phase-day .sun-wrap {
+      transform: translate(-50%, 24vh) scale(1.06);
+      opacity: 0.94;
+    }
+    body.theme-afternoon .sun-core {
+      background: radial-gradient(
+        circle at 50% 45%,
+        #fff5d6 0%,
+        #ffd07b 38%,
+        #ff9457 74%,
+        #f26a7e 100%
+      );
+      box-shadow: 0 0 64px rgba(255, 146, 92, 0.85);
+    }
+
+    body.theme-evening .sun-wrap {
+      opacity: 0 !important;
+      visibility: hidden;
+    }
+
+    /* Mặt trăng dịu sáng dành riêng cho Buổi tối */
+    .moon-wrap {
+      position: fixed;
+      right: 12%;
+      top: 10%;
+      width: clamp(112px, 28vw, 168px);
+      height: clamp(112px, 28vw, 168px);
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(28px) scale(0.84);
+      transition: transform 3.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 2.2s ease;
+    }
+
+    body.theme-evening .moon-wrap {
+      opacity: 0.85;
+      transform: translateY(8px) scale(0.92);
+    }
+
+    body.theme-evening.phase-dawn .moon-wrap,
+    body.theme-evening.phase-day .moon-wrap {
+      opacity: 1;
+      transform: translateY(-10px) scale(1);
+    }
+
+    .moon-halo {
+      position: absolute;
+      inset: -52%;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(255, 244, 206, 0.42) 0%,
+        rgba(196, 186, 255, 0.18) 46%,
+        rgba(196, 186, 255, 0) 74%
+      );
+      animation: sunGlow 5s ease-in-out infinite;
+    }
+
+    .moon-core {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 34% 32%,
+        #fffdf5 0%,
+        #fff3cc 52%,
+        #e8d5a8 84%,
+        #cbb68a 100%
+      );
+      box-shadow:
+        0 0 42px rgba(255, 240, 190, 0.72),
+        inset -14px -10px 24px rgba(132, 114, 88, 0.25);
+      overflow: hidden;
+    }
+
+    .moon-core::before,
+    .moon-core::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(168, 150, 118, 0.18);
+    }
+
+    .moon-core::before {
+      width: 24%;
+      height: 24%;
+      top: 26%;
+      left: 56%;
+      box-shadow: -28px 26px 0 -4px rgba(168, 150, 118, 0.14);
+    }
+
+    .moon-core::after {
+      width: 15%;
+      height: 15%;
+      bottom: 22%;
+      right: 26%;
+    }
+
+    /* Đom đóm ấm áp cho Buổi tối (và bụi nắng dịu cho Buổi trưa/Chiều) */
+    .fireflies {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 2s ease;
+    }
+
+    body.theme-evening .fireflies {
+      opacity: 1;
+    }
+
+    body.theme-noon .fireflies,
+    body.theme-afternoon .fireflies {
+      opacity: 0.55;
+    }
+
+    .firefly {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff8c8 0%, rgba(255, 214, 112, 0.85) 55%, rgba(255, 214, 112, 0) 100%);
+      box-shadow: 0 0 12px rgba(255, 224, 130, 0.9);
+      animation: floatFirefly var(--dur, 7s) ease-in-out var(--delay, 0s) infinite;
+    }
+
+    body.theme-noon .firefly {
+      background: radial-gradient(circle, #ffffff 0%, rgba(255, 248, 200, 0.7) 55%, rgba(255, 248, 200, 0) 100%);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.85);
     }
 
     .sun-halo {
@@ -170,6 +407,29 @@
     body.phase-dawn .clouds,
     body.phase-day .clouds {
       opacity: 1;
+    }
+
+    body.theme-noon .clouds,
+    body.theme-afternoon .clouds {
+      opacity: 1;
+    }
+
+    body.theme-noon .cloud {
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    body.theme-afternoon .cloud {
+      background: rgba(255, 232, 212, 0.78);
+    }
+
+    body.theme-evening .clouds,
+    body.theme-evening.phase-dawn .clouds,
+    body.theme-evening.phase-day .clouds {
+      opacity: 0.72;
+    }
+
+    body.theme-evening .cloud {
+      background: rgba(196, 206, 255, 0.16);
     }
 
     .cloud {
@@ -382,6 +642,119 @@
       border: 1.5px solid rgba(255, 255, 255, 0.22);
       box-shadow: 0 20px 50px rgba(3, 5, 20, 0.55);
       color: #fff6fa;
+    }
+
+    /* Tùy biến thẻ kính & màu chữ theo khung giờ để luôn rõ nét, hài hòa */
+    body.theme-noon .card-night {
+      background: rgba(255, 253, 246, 0.8);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 20px 48px rgba(26, 108, 184, 0.22);
+      color: var(--purple-text);
+    }
+
+    body.theme-noon .alarm-clock {
+      color: #e8558c;
+      text-shadow: 0 4px 18px rgba(255, 198, 92, 0.55);
+      animation: none;
+    }
+
+    body.theme-noon .alarm-text {
+      color: var(--purple-text);
+    }
+
+    body.theme-noon .bell-icon {
+      animation: gentleFloat 2.4s ease-in-out infinite;
+    }
+
+    body.theme-afternoon .card-night {
+      background: rgba(66, 32, 74, 0.48);
+      border: 1.5px solid rgba(255, 226, 188, 0.46);
+      box-shadow: 0 20px 48px rgba(72, 26, 58, 0.34);
+      color: #fff6f0;
+    }
+
+    body.theme-afternoon .alarm-clock {
+      color: #ffe8b8;
+      text-shadow: 0 0 22px rgba(255, 152, 104, 0.65);
+      animation: none;
+    }
+
+    body.theme-afternoon .bell-icon {
+      animation: gentleFloat 2.6s ease-in-out infinite;
+    }
+
+    body.theme-evening .card {
+      background: rgba(255, 251, 254, 0.85);
+      box-shadow: 0 20px 50px rgba(8, 10, 36, 0.45), 0 0 28px rgba(255, 200, 140, 0.16);
+    }
+
+    body.theme-evening .card-night {
+      background: rgba(16, 20, 58, 0.68);
+      border: 1.5px solid rgba(255, 232, 182, 0.32);
+      box-shadow: 0 20px 52px rgba(4, 6, 24, 0.62);
+      color: #fff6fa;
+    }
+
+    body.theme-evening .alarm-clock {
+      color: #ffefc8;
+      text-shadow: 0 0 24px rgba(255, 210, 120, 0.62);
+      animation: none;
+    }
+
+    body.theme-evening .bell-icon {
+      animation: gentleFloat 2.8s ease-in-out infinite;
+    }
+
+    /* Nhãn khung giờ & lịch trong tuần trên thiệp */
+    .context-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 5px 14px;
+      margin-bottom: 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background: rgba(255, 122, 168, 0.14);
+      border: 1px solid rgba(255, 122, 168, 0.34);
+      color: var(--pink-deep);
+    }
+
+    .card-night .context-badge {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 234, 184, 0.42);
+      color: #fff2d1;
+    }
+
+    body.theme-noon .card-night .context-badge {
+      background: rgba(255, 198, 92, 0.24);
+      border-color: rgba(255, 168, 76, 0.48);
+      color: #9e4b16;
+    }
+
+    body.theme-noon .env-heading {
+      color: #ffffff;
+      text-shadow: 0 3px 18px rgba(17, 92, 174, 0.48);
+    }
+
+    body.theme-noon .env-hint {
+      background: rgba(255, 255, 255, 0.76);
+      border-color: rgba(255, 255, 255, 0.95);
+      color: var(--purple-text);
+      box-shadow: 0 10px 24px rgba(20, 96, 176, 0.18);
+    }
+
+    body.theme-afternoon .env-heading {
+      color: #fff8ee;
+      text-shadow: 0 3px 18px rgba(96, 36, 74, 0.48);
+    }
+
+    body.theme-afternoon .env-hint {
+      background: rgba(255, 248, 240, 0.24);
+      border-color: rgba(255, 232, 196, 0.52);
+      color: #fffaf5;
     }
 
     /* Nút bo tròn gradient hồng-cam và hiệu ứng đập nhẹ */
@@ -1031,6 +1404,22 @@
       50% { transform: translate(-50%, -50%) scale(1.08); }
     }
 
+    @keyframes spinRays {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.06); }
+    }
+
+    @keyframes floatFirefly {
+      0%, 100% { transform: translate(0, 0) scale(0.75); opacity: 0.25; }
+      35% { transform: translate(var(--dx, 14px), var(--dy, -22px)) scale(1.15); opacity: 0.95; }
+      70% { transform: translate(calc(var(--dx, 14px) * -0.6), calc(var(--dy, -22px) * 0.45)) scale(0.95); opacity: 0.65; }
+    }
+
     /* Điều chỉnh cho màn hình điện thoại thấp */
     @media (max-height: 680px) {
       .envelope {
@@ -1077,11 +1466,21 @@
   <!-- Bầu trời sao (Bước 1) -->
   <div class="stars" id="stars" aria-hidden="true"></div>
 
-  <!-- Mặt trời mọc (Bước 2 trở đi) -->
+  <!-- Mặt trời (Sáng: mọc lên, Trưa: rực rỡ trên cao, Chiều: hoàng hôn dịu nhẹ) -->
   <div class="sun-wrap" aria-hidden="true">
+    <div class="sun-rays"></div>
     <div class="sun-halo"></div>
     <div class="sun-core"></div>
   </div>
+
+  <!-- Mặt trăng dịu sáng (Buổi tối) -->
+  <div class="moon-wrap" aria-hidden="true">
+    <div class="moon-halo"></div>
+    <div class="moon-core"></div>
+  </div>
+
+  <!-- Đom đóm buổi tối / hạt nắng lấp lánh -->
+  <div class="fireflies" id="fireflies" aria-hidden="true"></div>
 
   <!-- Mây trắng trôi ngang (Bước 2 trở đi) -->
   <div class="clouds" aria-hidden="true">
@@ -1109,18 +1508,18 @@
   <section class="step is-active" id="step-0" aria-label="Phong bì bất ngờ buổi sáng">
     <div class="env-stage">
       <div class="env-glow" aria-hidden="true"></div>
-      <p class="env-heading">Có một bức thư buổi sáng…</p>
+      <p class="env-heading" id="env-heading">Có một bức thư buổi sáng…</p>
       <button
         type="button"
         class="envelope-btn"
         id="btn-open-envelope"
-        aria-label="Mở phong bì buổi sáng"
+        aria-label="Mở phong bì yêu thương"
       >
         <div class="envelope" aria-hidden="true">
           <div class="env-back"></div>
           <div class="env-letter">
             <span class="env-letter-heart">💗</span>
-            <span class="env-letter-text">Gửi cô bé của tui</span>
+            <span class="env-letter-text" id="env-letter-text">Gửi cô bé của tui</span>
           </div>
           <!-- Thân phong bì ghép kín 8 ảnh + đường nếp gấp ánh kim -->
           <div class="env-pocket">
@@ -1145,32 +1544,34 @@
           <div class="env-seal">💌</div>
         </div>
       </button>
-      <p class="env-hint">✨ Chạm vào phong bì để mở nha cô bé ✨</p>
+      <p class="env-hint" id="env-hint">✨ Chạm vào phong bì để mở nha cô bé ✨</p>
     </div>
   </section>
 
-  <!-- ==================== BƯỚC 1: BÁO THỨC ==================== -->
-  <section class="step" id="step-1" aria-label="Báo thức buổi sáng">
+  <!-- ==================== BƯỚC 1: ĐỒNG HỒ & NHẮC NHỞ THEO GIỜ ==================== -->
+  <section class="step" id="step-1" aria-label="Nhắc nhở theo khung giờ">
     <div class="card card-night">
-      <div class="bell-icon" aria-hidden="true">🔔</div>
-      <div class="alarm-clock" id="alarm-clock" aria-label="Đồng hồ báo thức">06:00</div>
-      <p class="alarm-text">Có ai đó đang réo cô bé dậy nè…</p>
+      <div class="context-badge" id="step1-badge">☀️ Buổi sáng</div>
+      <div class="bell-icon" id="step1-icon" aria-hidden="true">🔔</div>
+      <div class="alarm-clock" id="alarm-clock" aria-label="Đồng hồ hiện tại">06:00</div>
+      <p class="alarm-text" id="alarm-text">Có ai đó đang réo cô bé dậy nè…</p>
       <button type="button" class="btn-primary" id="btn-stop-alarm">
         ⏰ Tắt báo thức
       </button>
     </div>
   </section>
 
-  <!-- ==================== BƯỚC 2: BÌNH MINH ==================== -->
-  <section class="step" id="step-2" aria-label="Bình minh và hộp quà">
+  <!-- ==================== BƯỚC 2: LỜI CHÀO & HỘP QUÀ ==================== -->
+  <section class="step" id="step-2" aria-label="Lời chào và hộp quà">
     <div class="card dawn-card" id="dawn-card">
-      <h1 class="headline">Chào buổi sáng, cô bé của tui!</h1>
-      <p class="subtext">Tui để quên một món quà ở đây, mở thử đi nha 👇</p>
+      <div class="context-badge" id="step2-badge">☀️ Buổi sáng</div>
+      <h1 class="headline" id="dawn-headline">Chào buổi sáng, cô bé của tui!</h1>
+      <p class="subtext" id="dawn-subtext">Tui để quên một món quà ở đây, mở thử đi nha 👇</p>
       <button
         type="button"
         class="gift-btn"
         id="btn-open-gift"
-        aria-label="Mở hộp quà buổi sáng"
+        aria-label="Mở hộp quà"
       >
         🎁
       </button>
@@ -1180,16 +1581,17 @@
   <!-- ==================== BƯỚC 3: MỞ QUÀ & POLAROID ==================== -->
   <section class="step" id="step-3" aria-label="Mở quà kỷ niệm">
     <div class="card gift-reveal-card" id="gift-reveal-card">
-      <p class="gift-reveal-text">Kỷ niệm bay ra hết rồi nè, còn lời nhắn của tui nữa đó ✨</p>
+      <p class="gift-reveal-text" id="gift-reveal-text">Kỷ niệm bay ra hết rồi nè, còn lời nhắn của tui nữa đó ✨</p>
       <button type="button" class="btn-primary" id="btn-open-wish">
         💌 Đọc lời chúc hôm nay
       </button>
     </div>
   </section>
 
-  <!-- ==================== BƯỚC 4: LỜI CHÚC BUỔI SÁNG ==================== -->
-  <section class="step" id="step-4" aria-label="Lời chúc buổi sáng">
+  <!-- ==================== BƯỚC 4: LỜI CHÚC / NHẮC NHỞ ==================== -->
+  <section class="step" id="step-4" aria-label="Lời chúc theo khung giờ">
     <div class="card">
+      <div class="context-badge" id="step4-badge">☀️ Buổi sáng</div>
       <h2 class="wish-title" id="wish-title">Lời chúc buổi sáng thứ 1</h2>
       <p class="wish-text">
         <span>
@@ -1207,7 +1609,7 @@
   <!-- ==================== BƯỚC 5: THẺ CÀO MAY MẮN ==================== -->
   <section class="step" id="step-5" aria-label="Thẻ cào may mắn">
     <div class="card">
-      <h2 class="scratch-title">Thẻ cào may mắn hôm nay</h2>
+      <h2 class="scratch-title" id="scratch-title">Thẻ cào may mắn hôm nay</h2>
       <div class="scratch-box">
         <div class="voucher-under">
           <span class="voucher-badge">Voucher tình yêu</span>
@@ -1221,8 +1623,8 @@
       </div>
       <p class="scratch-hint" id="scratch-hint">Dùng ngón tay cào nhẹ lớp bạc ở trên nha cô bé 👆</p>
       <div class="final-messages" id="final-messages" aria-live="polite">
-        <p class="final-note">Phiếu có hiệu lực cả ngày hôm nay, cô bé cứ đòi tui nha 💌</p>
-        <p class="final-closing">Chúc cô bé một ngày thật rực rỡ như nắng sớm ☀️</p>
+        <p class="final-note" id="final-note">Phiếu có hiệu lực cả ngày hôm nay, cô bé cứ đòi tui nha 💌</p>
+        <p class="final-closing" id="final-closing">Chúc cô bé một ngày thật rực rỡ như nắng sớm ☀️</p>
       </div>
     </div>
   </section>
@@ -1252,39 +1654,338 @@
     const GIFT_MUSIC = 'https://res.cloudinary.com/drsjl5v1l/video/upload/v1797484820/atlasaudio-love-song-646754_gkysvb.mp3'; // Nhạc nền khi ảnh bay ra & thẻ cào (Bước 3-5)
     const BIRDS = '';              // Tiếng chim hót kèm thêm nếu muốn (để '' nếu không dùng)
 
-    // 30 lời chúc buổi sáng khác nhau (xưng "tui" - gọi "cô bé")
-    const WISHES = [
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, nhớ ăn sáng đàng hoàng kẻo cái bụng nhỏ lại biểu tình đó nha, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, uống ngay một ly nước ấm cho tỉnh táo nào, tui đang gửi nắng sớm sang chỗ cô bé nè, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, hôm nay làm việc nhẹ nhàng thôi nha, mệt quá thì cứ nhắn để tui sạc pin liền, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, mới mở mắt ra là trong đầu tui đã hiện ngay nụ cười của cô bé rồi đó, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, cô bé lúc nào cũng giỏi giang hết, hôm nay cứ tự tin tỏa sáng nha, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, đừng bấm ngủ thêm năm phút nữa nha, mặt trời đã dậy đợi cô bé từ sớm rồi kìa, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, hôm nay nhớ uống đủ nước nha, tui chấm điểm chăm chỉ từ xa đó, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, dù hôm nay bận cỡ nào thì vẫn có tui luôn đứng sau cổ vũ hết mình, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, tui vừa thấy trời hôm nay đẹp lắm, nhưng chắc chắn vẫn thua cô bé lúc mới ngủ dậy, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, ăn một bữa sáng thật ngon lấy sức nha, còn sức để tối nay kể chuyện cho tui nghe, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, cô bé cố gắng từng chút một như vậy làm tui tự hào muốn khoe với cả thế giới luôn, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, sáng nay nhớ mang theo nụ cười xinh nhất ra đường nha, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, nếu hôm nay có chuyện gì làm cô bé cau mày thì để tối tui dỗ dành lại hết, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, báo cáo là chỉ số nhớ nhung của tui sáng nay đã vượt mức cho phép rồi, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, nhớ ăn sáng đầy đủ nha, gầy đi chút nào là tui bắt đền đó, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, chúc một ngày trôi qua êm ru, mọi việc đều ngoan ngoãn nghe lời cô bé, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, vươn vai hít một hơi thật sâu nào, hôm nay chắc chắn sẽ có thật nhiều niềm vui, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, tui chỉ muốn nhắc nhỏ là trên đời này có người thương cô bé nhiều hơn cô bé nghĩ đó, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, sáng nay ra ngoài nhớ giữ ấm và đi đứng cẩn thận nha, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, cứ từ tốn mà làm, không cần vội vàng vì tui luôn tự hào về mọi nỗ lực của cô bé, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, hôm nay tui đặt hàng cho cô bé một ngày toàn chuyện dễ thương và không chút mệt mỏi, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, uống ngụm nước mát rồi mỉm cười một cái nào, cô bé cười lên là cả ngày đẹp liền, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, nếu hơi buồn ngủ thì hãy nghĩ tới tui đang cổ vũ cực kỳ nhiệt tình nha, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, cảm ơn cô bé vì mỗi buổi sáng lại làm cuộc sống của tui thêm rực rỡ một chút, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, nhớ đừng bỏ bữa sáng nha, bụng no thì tinh thần mới vui phơi phới được, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, tui chấm cô bé mười điểm ngay cả lúc mắt còn đang lim dim buổi sáng, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, hôm nay đã rất tuyệt rồi, chỉ cần thêm chút vui vẻ nữa là trọn vẹn luôn, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, tui gửi tặng một cái ôm từ xa lấy may cho cả ngày hôm nay nha, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, mỗi sáng thức dậy biết có cô bé ở đây đã là điều may mắn nhất của tui rồi, cô bé trong mắt tui rất dễ thương á nha 🤗',
-      'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, đi nhẹ nói khẽ cười duyên nha, tối nay tui chờ nghe hết chuyện vui trong ngày, cô bé trong mắt tui rất dễ thương á nha 🤗'
-    ];
+    /* =========================================================================
+       LỜI CHÚC & NHẮC NHỞ THEO 4 KHUNG GIỜ + LỊCH TRONG TUẦN
+       - Sáng  (04:00 - 09:59): Chào buổi sáng
+       - Trưa  (10:00 - 13:59): Chúc buổi trưa, nhắc ăn trưa & nghỉ trưa
+       - Chiều (14:00 - 16:59): Chúc buổi chiều, cổ vũ dạy ở trường & dạy thêm
+       - Tối   (17:00 - 03:59): Nhắc ăn uống đầy đủ, uống nước ấm & nghỉ sớm
+       - Thứ 2 -> Thứ 6 (weekday): Cô giáo dạy ở trường và dạy thêm
+       - Thứ 7 (saturday): Đi học ở ngoài Đà Nẵng
+       - Chủ nhật (sunday): Ngày nghỉ ngơi trọn vẹn
+       ========================================================================= */
+    const WISHES_BY_TIME = {
+      morning: {
+        weekday: [
+          'Chào buổi sáng cô giáo nhỏ nhắn xinh xinh của tui, nhớ ăn sáng đàng hoàng rồi mang theo chai nước ấm lên trường dạy nha, đừng để cái bụng nhỏ biểu tình đó, cô bé trong mắt tui rất dễ thương á nha 🤗',
+          'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, uống ngay một ly nước ấm cho tỉnh táo và giữ giọng trước khi lên lớp nào, tui đang gửi nắng sớm sang chỗ cô bé nè, cô bé trong mắt tui rất dễ thương á nha 🤗',
+          'Chào buổi sáng cô giáo dễ thương, hôm nay dạy trên trường nhẹ nhàng thôi nha, mệt quá thì cứ nhắn để tui sạc pin liền, cô bé trong mắt tui rất dễ thương á nha 🤗',
+          'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, mới mở mắt ra là trong đầu tui đã hiện ngay nụ cười của cô giáo nhỏ rồi đó, chúc các tiết sáng nay trôi qua thật êm nha, cô bé trong mắt tui rất dễ thương á nha 🤗',
+          'Chào buổi sáng cô giáo giỏi giang của tui, đứng trên bục giảng cô bé lúc nào cũng rạng rỡ hết, hôm nay cứ tự tin tỏa sáng nha, cô bé trong mắt tui rất dễ thương á nha 🤗',
+          'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, đừng bấm ngủ thêm năm phút nữa kẻo trễ giờ lên trường nha, mặt trời đã dậy đợi cô bé từ sớm rồi kìa, cô bé trong mắt tui rất dễ thương á nha 🤗',
+          'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, hôm nay dạy học nhớ uống đủ nước kẻo khàn giọng nha, tui chấm điểm chăm chỉ từ xa đó, cô bé trong mắt tui rất dễ thương á nha 🤗',
+          'Chào buổi sáng cô giáo nhỏ, dù hôm nay vừa dạy trên trường vừa có lớp dạy thêm bận cỡ nào thì vẫn có tui luôn đứng sau cổ vũ hết mình, cô bé trong mắt tui rất dễ thương á nha 🤗',
+          'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, tui vừa thấy trời hôm nay đẹp lắm, nhưng chắc chắn vẫn thua cô bé lúc mới ngủ dậy, cô bé trong mắt tui rất dễ thương á nha 🤗',
+          'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, ăn một bữa sáng thật ngon lấy sức lên lớp nha, còn sức để tối nay kể chuyện học trò cho tui nghe, cô bé trong mắt tui rất dễ thương á nha 🤗',
+          'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, thấy cô giáo cố gắng từng chút một trên trường mỗi ngày làm tui tự hào muốn khoe với cả thế giới luôn, cô bé trong mắt tui rất dễ thương á nha 🤗',
+          'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, sáng nay nhớ mang theo nụ cười xinh nhất đến trường nha, học trò thấy cô cười là thích mê liền, cô bé trong mắt tui rất dễ thương á nha 🤗',
+          'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, nếu hôm nay trên lớp có chuyện gì làm cô bé cau mày thì để tối tui dỗ dành lại hết, cô bé trong mắt tui rất dễ thương á nha 🤗',
+          'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, báo cáo là chỉ số nhớ nhung của tui sáng nay đã vượt mức cho phép rồi, cô giáo nhớ giữ gìn sức khỏe nha, cô bé trong mắt tui rất dễ thương á nha 🤗',
+          'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, nhớ ăn sáng đầy đủ nha, đi dạy vất vả mà gầy đi chút nào là tui bắt đền đó, cô bé trong mắt tui rất dễ thương á nha 🤗',
+          'Chào buổi sáng cô giáo dễ thương, chúc một ngày lên lớp trôi qua êm ru, học trò ngoan ngoãn nghe lời cô bé hết luôn nha, cô bé trong mắt tui rất dễ thương á nha 🤗',
+          'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, vươn vai hít một hơi thật sâu nào, hôm nay chắc chắn sẽ có thật nhiều niềm vui nhỏ xinh đợi cô bé, cô bé trong mắt tui rất dễ thương á nha 🤗',
+          'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, tui chỉ muốn nhắc nhỏ là trên đời này có người thương cô bé nhiều hơn cô bé nghĩ đó, cô bé trong mắt tui rất dễ thương á nha 🤗',
+          'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, sáng nay chạy xe đến trường nhớ mặc áo khoác và đi đứng cẩn thận nha, cô bé trong mắt tui rất dễ thương á nha 🤗',
+          'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, cứ từ tốn mà dạy, không cần vội vàng vì tui luôn tự hào về mọi nỗ lực của cô bé, cô bé trong mắt tui rất dễ thương á nha 🤗',
+          'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, hôm nay tui đặt hàng cho cô giáo một ngày toàn chuyện dễ thương và không chút mệt mỏi, cô bé trong mắt tui rất dễ thương á nha 🤗',
+          'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, uống ngụm nước mát rồi mỉm cười một cái nào, cô bé cười lên là cả ngày đẹp liền, cô bé trong mắt tui rất dễ thương á nha 🤗',
+          'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, nếu hơi buồn ngủ thì hãy nghĩ tới tui đang cổ vũ cực kỳ nhiệt tình nha, cô bé trong mắt tui rất dễ thương á nha 🤗',
+          'Chào buổi sáng cô bé nhỏ nhắn xinh xinh dễ thương, cảm ơn cô bé vì mỗi buổi sáng lại làm cuộc sống của tui thêm rực rỡ một chút, cô bé trong mắt tui rất dễ thương á nha 🤗'
+        ],
+        saturday: [
+          'Chào sáng Thứ 7 cô bé chăm chỉ của tui, hôm nay đi học ngoài Đà Nẵng nhớ ăn sáng thật no, mang theo áo khoác và nước uống rồi đi đường cẩn thận nha, cô bé trong mắt tui rất dễ thương á nha 🤗',
+          'Sáng Thứ 7 tới rồi nè cô bé ơi, cả tuần đi dạy mà cuối tuần vẫn chịu khó ra Đà Nẵng học thêm, tui nể và thương cô bé lắm luôn, nhớ đi đứng an toàn nha 🤗',
+          'Chào buổi sáng Thứ 7 rực rỡ, cô bé chuẩn bị đồ đạc đủ chưa nè, đừng quên ăn sáng trước khi ra Đà Nẵng học kẻo đói bụng đó nha, tui luôn ở đây cổ vũ cô bé 🤗',
+          'Sáng Thứ 7 nắng đẹp rồi, chúc cô bé đi học ngoài Đà Nẵng thật nhiều năng lượng, tiếp thu bài nhẹ tênh và nhớ nhắn cho tui biết lúc tới nơi nha 🤗',
+          'Chào buổi sáng cô bé giỏi giang, Thứ 7 đi học xa chút nhưng đừng lo mệt nha, mang theo chai nước và ít bánh ngọt lót dạ, tối về tui thưởng lớn nè 🤗',
+          'Sáng Thứ 7 vui vẻ nha cô bé của tui, ra Đà Nẵng nhớ che nắng cẩn thận và đi xe từ tốn thôi nha, tui chấm điểm chăm chỉ mười trên mười cho cô bé luôn 🤗',
+          'Chào sáng Thứ 7, nhìn cô bé vừa dạy học vừa cố gắng đi học ở Đà Nẵng làm tui tự hào ghê luôn, ăn sáng ngon lành rồi xuất phát thật bình an nha 🤗',
+          'Sáng Thứ 7 rồi nè cô bé nhỏ nhắn xinh xinh, chúc chuyến đi học ở Đà Nẵng hôm nay suôn sẻ từ đầu tới cuối, học vui nhưng vẫn phải giữ sức khỏe nha 🤗'
+        ],
+        sunday: [
+          'Chào sáng Chủ nhật bình yên của cô bé, hôm nay là ngày nghỉ ngơi nên cứ ngủ nướng thoải mái đi nha, không cần lo giáo án hay lớp dạy thêm gì hết á 🤗',
+          'Chủ nhật tới rồi nè cô bé nhỏ nhắn xinh xinh, cả tuần vừa dạy trường vừa dạy thêm rồi đi học Đà Nẵng vất vả quá rồi, sáng nay cứ nằm lười thêm chút nữa đi nha 🤗',
+          'Chào buổi sáng Chủ nhật thảnh thơi, khi nào mở mắt tỉnh táo hẳn thì mới xuống ăn sáng ngon lành nha, hôm nay tui cấp phép cho cô bé nghỉ ngơi trọn vẹn luôn 🤗',
+          'Sáng Chủ nhật êm ái nha cô bé của tui, uống một ly nước ấm, nghe bài nhạc nhẹ nhàng và tận hưởng một ngày không phải vội vàng đi đâu hết nha 🤗',
+          'Chào sáng Chủ nhật rực rỡ, cả tuần làm cô giáo chăm chỉ rồi, hôm nay chỉ có một nhiệm vụ duy nhất thôi: vui vẻ, ăn ngon và nghỉ ngơi thật đã nha cô bé 🤗',
+          'Chủ nhật vui vẻ nha cô bé dễ thương, đừng nghĩ tới chấm bài hay soạn bài sớm quá, cứ thả lỏng nạp lại năng lượng cho thật đầy nào 🤗',
+          'Chào sáng Chủ nhật dịu dàng, chúc cô bé một ngày nghỉ toàn chuyện ngọt ngào, thích ăn gì thì chiều bản thân món đó nha, tui thương cô bé nhiều lắm 🤗',
+          'Sáng Chủ nhật an yên nha cô bé của tui, hôm nay trời đẹp như để dành riêng cho cô giáo nghỉ ngơi vậy đó, dậy thong thả rồi nhắn tui nghe chuyện nha 🤗'
+        ]
+      },
+      noon: {
+        weekday: [
+          'Chào buổi trưa cô giáo nhỏ nhắn xinh xinh, dạy xong các tiết sáng ở trường rồi thì gác hết sổ sách lại, đi ăn trưa ngay cho nóng kẻo đau dạ dày đó nha 🍱',
+          'Tới giờ nghỉ trưa rồi cô bé ơi, cả buổi sáng đứng lớp nói nhiều chắc mỏi cổ họng lắm rồi, nhớ ăn cơm đầy đủ, uống nhiều nước rồi chợp mắt một chút lấy sức cho buổi chiều nha ☀️',
+          'Chào buổi trưa cô giáo dễ thương của tui, đừng có mải chấm bài hay soạn giáo án mà quên ăn cơm trưa nha, ăn no bụng rồi ngủ trưa 20 phút chiều dạy mới khỏe được đó 🤗',
+          'Trưa nắng lên cao rồi nè cô bé, đi ăn trưa nhớ che nắng cẩn thận, chọn món gì có canh mát cho dễ ăn rồi tranh thủ nghỉ ngơi chút trước giờ dạy chiều và dạy thêm nha 🌤️',
+          'Chào buổi trưa cô bé nhỏ nhắn xinh xinh, tui gửi một làn gió mát sang chỗ cô giáo nè, ăn trưa thật ngon miệng và đừng bỏ bữa dù có bận tới đâu nha 💛',
+          'Giờ nghỉ trưa tới rồi đó cô giáo giỏi giang, sáng nay cô bé đã làm quá tốt rồi, bây giờ tạm quên việc trường lớp một xíu để ăn no và ngả lưng nghỉ ngơi nha ☀️',
+          'Chào buổi trưa cô bé của tui, nhớ uống một ly nước mát cho dịu cổ họng sau mấy tiết giảng bài buổi sáng nha, ăn trưa xong chợp mắt chút cho mắt đỡ mỏi đó 🤗',
+          'Trưa rồi cô bé ơi, cái bụng nhỏ chắc đang réo gọi rồi đúng hông, ăn một bữa trưa đủ chất để chiều còn có sức dạy trên trường và dạy thêm nữa nha 🍱',
+          'Chào buổi trưa nắng đẹp, cô giáo nhớ ăn thêm rau với trái cây cho tươi tắn nha, tui chấm điểm chăm sóc bản thân của cô bé từ xa đó, không được ăn qua loa đâu 🌼',
+          'Tới giờ nghỉ trưa rồi nè cô bé dễ thương, ngồi nghỉ một chút cho đôi chân đỡ mỏi sau cả buổi sáng đứng lớp nha, ăn ngon miệng rồi ngủ một giấc trưa thật êm nào ☀️',
+          'Chào buổi trưa cô bé nhỏ nhắn xinh xinh, nếu trưa nay nắng gắt quá thì ở chỗ mát nghỉ ngơi nha, ăn cơm đầy đủ rồi tối về kể tui nghe chuyện vui trên lớp đó 🤗',
+          'Giữa ngày rồi nè cô giáo của tui, nạp lại năng lượng bằng một bữa trưa thật ngon nào, chiều nay còn dạy thêm nữa nên trưa nhất định phải tranh thủ nghỉ một lát nha 💛',
+          'Chào buổi trưa ngọt ngào, dù bận rộn ở trường tới đâu thì bữa trưa của cô bé vẫn là ưu tiên số một trong lòng tui đó, ăn thật ngon nha cô bé 🍱',
+          'Trưa rồi cô bé ơi, đừng bấm điện thoại suốt giờ nghỉ trưa nha, ăn xong nhắm mắt nghỉ 15-30 phút thôi là buổi chiều tinh thần lên vùn vụt liền 🌤️',
+          'Chào buổi trưa cô giáo xinh đẹp, tui gửi một cái ôm mát rượi xua tan cái nắng trưa nha, ăn trưa no bụng rồi nghỉ ngơi thật thoải mái nào 🤗',
+          'Chúc buổi trưa bình yên nha cô bé của tui, đi được nửa ngày rồi, ăn ngon nghỉ khỏe để nửa ngày còn lại cũng thật nhẹ nhàng và nhiều niềm vui nha ☀️'
+        ],
+        saturday: [
+          'Chào buổi trưa Thứ 7 ngoài Đà Nẵng nha cô bé chăm chỉ, học xong ca sáng rồi thì đi tìm món gì thật ngon ăn trưa ngay nha, nắng Đà Nẵng trưa gắt nhớ che chắn kỹ đó ☀️',
+          'Tới giờ nghỉ trưa ở Đà Nẵng rồi cô bé ơi, buổi sáng học có căng thẳng lắm hông, ăn trưa no bụng, uống ly nước mát rồi tranh thủ nghỉ một lát cho ca học chiều nha 🍱',
+          'Chào trưa Thứ 7 rực rỡ, ở ngoài Đà Nẵng nhớ chọn quán ăn sạch sẽ, ăn uống đàng hoàng chứ đừng ăn tạm bánh mì cho xong bữa nha cô bé, tui lo đó 🤗',
+          'Trưa Thứ 7 rồi nè cô bé của tui, học xa nhà một chút nhưng vẫn có tui ở đây nhắc ăn trưa đúng giờ nè, ăn ngon miệng rồi nghỉ ngơi cho đỡ mỏi mắt nha 🌤️',
+          'Chào buổi trưa cô bé đang đi học ở Đà Nẵng, nạp năng lượng bằng một bữa trưa thật chất lượng nào, nhớ uống đủ nước để buổi chiều học thật tỉnh táo nha 💛',
+          'Nghỉ trưa thôi cô bé ơi, sáng Thứ 7 học chăm quá rồi, giờ tạm gấp vở lại đi ăn trưa ngon lành và tìm chỗ mát mẻ nghỉ một xíu nha ☀️',
+          'Trưa Thứ 7 nắng đẹp ở Đà Nẵng nha cô bé, ăn xong nhớ tránh nắng một chút rồi hãy đi tiếp, chiều học xong nhớ nhắn tin cho tui liền nha 🤗',
+          'Chào buổi trưa cô bé giỏi giang, tui gửi một luồng gió mát ra tận Đà Nẵng nè, ăn trưa thật ngon và nghỉ ngơi chút xíu lấy sức cho buổi chiều nha 🍱'
+        ],
+        sunday: [
+          'Chào buổi trưa Chủ nhật thảnh thơi nha cô bé của tui, hôm nay ngày nghỉ nên cứ ăn trưa thật thong thả, thích ăn món gì thì tự thưởng món đó nha 🍱',
+          'Trưa Chủ nhật bình yên rồi nè cô bé ơi, ăn cơm ngon lành xong làm một giấc ngủ trưa thật đã đời để bù cho cả tuần đi dạy với đi học nha ☀️',
+          'Chào buổi trưa Chủ nhật dịu dàng, không phải vội vàng canh giờ lên lớp thích quá ha, cô bé nhớ ăn uống đầy đủ và nghỉ ngơi thật thoải mái nha 🤗',
+          'Trưa Chủ nhật rồi cô bé nhỏ nhắn xinh xinh, uống ly nước mát, ăn bữa trưa thật ngon rồi bật điều hòa hay quạt mát nằm thư giãn nghe nhạc đi nào 🌤️',
+          'Chào trưa Chủ nhật ngọt ngào, hôm nay cô bé chẳng cần làm gì nặng nhọc hết, chỉ cần ăn ngon, ngủ trưa say giấc và mỉm cười thật tươi thôi nha 💛',
+          'Nghỉ trưa Chủ nhật vui vẻ nha cô bé của tui, ăn thật no cái bụng nhỏ rồi chiều tha hồ thư giãn, nạp pin đầy 100% luôn nào ☀️',
+          'Chào buổi trưa ngày nghỉ, tui chỉ muốn nhắc là Chủ nhật cũng không được lười bỏ bữa trưa đâu nha, ăn ngon xong rồi ngủ nướng tiếp cũng được nè 🤗',
+          'Trưa Chủ nhật an yên nha cô bé dễ thương, chúc cô bé có một bữa trưa ấm cúng và một giấc ngủ trưa êm như mây luôn 🌤️'
+        ]
+      },
+      afternoon: {
+        weekday: [
+          'Chào buổi chiều nắng dịu nha cô giáo của tui, chiều nay dạy ở trường hay dạy thêm cũng nhớ nhấp ngụm nước mát thường xuyên để giữ giọng nha, thương cô bé lắm 🌇',
+          'Buổi chiều tới rồi nè cô bé nhỏ nhắn xinh xinh, sắp đi hết ngày làm việc rồi cố lên xíu nữa thôi, giảng bài vừa sức đừng nói quá lớn kẻo khàn cổ họng đó nha 🤗',
+          'Chào buổi chiều ấm áp, nếu giữa giờ dạy chiều và lớp dạy thêm có chút thời gian trống thì nhớ ăn nhẹ cái bánh hay uống hộp sữa cho đỡ đói bụng nha cô giáo 🌤️',
+          'Chiều rồi cô bé ơi, ánh nắng hoàng hôn dịu nhẹ như đang cổ vũ cô giáo vậy đó, hoàn thành nốt mấy tiết dạy hôm nay thật nhẹ nhàng nha, tối có tui chờ nghe chuyện nè ✨',
+          'Chào buổi chiều cô giáo chăm chỉ của tui, đứng lớp cả ngày chắc mỏi chân lắm rồi, lúc nào học trò làm bài thì nhớ ngồi xuống nghỉ chút cho đỡ mệt nha 💛',
+          'Buổi chiều vui vẻ nha cô bé dễ thương, dạy thêm buổi chiều hay xế chiều nhớ mang theo nước ấm bên cạnh nha, tui luôn tự hào vì sự tận tâm của cô bé đó 🌇',
+          'Chào buổi chiều dịu dàng, nếu học trò chiều nay có hơi nghịch một chút thì hít thở sâu mỉm cười nha cô bé, chuyện gì mệt cứ để tối tui nghe rồi dỗ dành hết 🤗',
+          'Nắng chiều đẹp quá nè cô bé ơi, tui gửi một ly năng lượng ngọt ngào sang cho cô giáo vượt qua ca dạy chiều và dạy thêm thật mượt mà nha 🌤️',
+          'Chào buổi chiều cô bé nhỏ nhắn xinh xinh, đừng để bụng đói meo tới tận tối mới ăn nha, chiều đói là phải lót dạ liền, tui chấm điểm ngoan đó 🍪',
+          'Buổi chiều bình yên nha cô giáo giỏi giang, sắp xong một ngày vất vả rồi, cố lên chút nữa thôi rồi tối về ăn cơm thật ngon và nghỉ ngơi nha 🌇',
+          'Chào buổi chiều cô bé của tui, cổ họng hôm nay có ổn hông nè, nhớ uống nước ấm giữ giọng nha, giọng nói ngọt ngào của cô bé quý lắm đó 🤗',
+          'Chiều xuống rồi nè cô bé dễ thương, lúc tan trường hay tan lớp dạy thêm nhớ chạy xe thật cẩn thận, đừng vội vàng nha 💛',
+          'Chào buổi chiều hoàng hôn mơ mộng, dù bận rộn với bài vở và lớp dạy thêm cỡ nào thì cô bé cũng đừng quên là luôn có tui thương cô bé rất nhiều đó 🌇',
+          'Buổi chiều nhẹ nhàng nha cô giáo nhỏ, mong các tiết dạy chiều nay học trò đều ngoan ngoãn, hiểu bài nhanh để cô bé đỡ tốn sức nha ✨',
+          'Chào buổi chiều cô bé nhỏ nhắn xinh xinh, vươn vai một cái cho đỡ mỏi lưng nào, sắp tới giờ về nghỉ ngơi và ăn tối ngon lành rồi đó 🤗',
+          'Chúc buổi chiều thật êm ả nha cô bé của tui, mọi cố gắng của cô bé hôm nay đều rất đáng quý, tui lúc nào cũng đứng sau cổ vũ cô bé hết mình 🌇'
+        ],
+        saturday: [
+          'Chào buổi chiều Thứ 7 ở Đà Nẵng nha cô bé chăm chỉ, cố lên ca học chiều nốt xíu nữa là xong rồi, nhớ uống nước đầy đủ cho tỉnh táo nha 🌇',
+          'Chiều Thứ 7 tới rồi nè cô bé ơi, học ngoài Đà Nẵng cả ngày chắc hơi thấm mệt rồi ha, tan học nhớ ăn nhẹ lót dạ rồi di chuyển về thật cẩn thận nha 🤗',
+          'Chào buổi chiều nắng đẹp ngoài Đà Nẵng, cô bé học chăm quá chừng luôn, lúc về nhớ chạy xe từ tốn, tránh giờ đường đông và nhắn tui biết lúc về tới nhà nha 🌤️',
+          'Chiều Thứ 7 dịu dàng nha cô bé của tui, hoàn thành xong buổi học ở Đà Nẵng hôm nay là tới Chủ nhật được nghỉ ngơi thoải mái rồi, cố lên nào 💛',
+          'Chào buổi chiều cô bé giỏi giang, nếu giờ giải lao ở Đà Nẵng thấy hơi đói hay buồn ngủ thì mua ly nước mát hoặc ít đồ ăn nhẹ nạp pin liền nha 🌇',
+          'Nắng chiều Đà Nẵng dịu rồi nè cô bé ơi, mong ca học chiều trôi qua thật nhanh và vui vẻ để cô bé sớm được về nghỉ ngơi nhé 🤗',
+          'Chào chiều Thứ 7 ấm áp, đi học xa cả ngày nhớ giữ gìn sức khỏe, lúc về trời gió thì nhớ mặc thêm áo khoác cho khỏi lạnh nha cô bé ✨',
+          'Chiều Thứ 7 vui vẻ nha cô bé nhỏ nhắn xinh xinh, tui đang đếm ngược chờ cô bé học xong ở Đà Nẵng về kể chuyện hôm nay cho tui nghe đó 🌇'
+        ],
+        sunday: [
+          'Chào buổi chiều Chủ nhật êm ả nha cô bé của tui, nắng chiều hôm nay dịu dàng quá ha, cứ thong thả thư giãn, uống ly nước mát rồi tận hưởng ngày nghỉ nha 🌇',
+          'Chiều Chủ nhật bình yên rồi nè cô bé dễ thương, đừng vội lo bài vở hay giáo án cho thứ Hai sớm quá nha, cứ cho đầu óc nghỉ ngơi thêm chút nữa đi nào 🤗',
+          'Chào buổi chiều ngày nghỉ ngọt ngào, chiều Chủ nhật thích đi dạo nhẹ nhàng hay nằm nhà xem phim cũng được hết, miễn là cô bé thấy thật vui và thoải mái nha 🌤️',
+          'Chiều Chủ nhật dịu nhẹ nha cô bé nhỏ nhắn xinh xinh, ăn chút trái cây hay món ăn vặt cô bé thích đi nào, nạp đầy niềm vui cho tuần mới nha 💛',
+          'Chào buổi chiều Chủ nhật thảnh thơi, nhìn hoàng hôn chiều Chủ nhật mà nhớ cô bé ghê, mong cô bé có những giờ phút thật bình yên trước khi bước sang tuần mới 🌇',
+          'Chiều Chủ nhật vui vẻ nha cô giáo của tui, cả tuần vất vả rồi nên chiều nay cứ thả lỏng hết mức, mọi chuyện của tuần mới để mai rồi tính nha ✨',
+          'Chào buổi chiều an yên, hôm nay cô bé nghỉ ngơi có thấy khỏe người hơn chút nào chưa nè, nhớ uống đủ nước và giữ tinh thần thật tươi nha 🤗',
+          'Hoàng hôn Chủ nhật đẹp lắm nè cô bé ơi, chúc cô bé có một buổi chiều thật nhẹ lòng và ấm áp bên những điều cô bé yêu thích 🌇'
+        ]
+      },
+      evening: {
+        weekday: [
+          'Buổi tối ấm áp nha cô giáo nhỏ của tui, cả ngày vừa dạy trên trường vừa dạy thêm mệt rã rời rồi, tối nay nhất định phải ăn cơm thật ngon và đầy đủ, tuyệt đối không được bỏ bữa đâu nha 🍲',
+          'Tối rồi nè cô bé nhỏ nhắn xinh xinh ơi, dạy thêm xong có đói bụng lắm hông, mau đi ăn tối ngay cho nóng kẻo đau bao tử đó, ăn xong uống thêm ly nước ấm dịu cổ họng nha 🌙',
+          'Chào buổi tối dịu dàng, cô giáo ơi nhắc nhẹ lần thứ n là tối nay phải ăn cơm đàng hoàng có đủ thịt cá rau canh nha, không được ăn qua loa mì gói hay nhịn tối đâu đó 🤗',
+          'Buổi tối bình yên nha cô bé của tui, cả ngày giảng bài nói nhiều mệt rồi, ăn tối thật no, uống nước ấm rồi gác giáo án lại đi ngủ sớm nha, đừng thức khuya quá tui xót lắm 💫',
+          'Tối tới rồi cô bé ơi, kiểm tra bài tập buổi tối từ tui nè: một là ăn tối đầy đủ, hai là uống nước ấm giữ giọng, ba là nghỉ ngơi thật sớm, làm đủ ba điều tui chấm mười điểm luôn 🍲',
+          'Chào buổi tối cô giáo chăm chỉ, dù hôm nay dạy ở trường hay dạy thêm về muộn chút thì vẫn phải ăn một bữa tối tử tế nha, để bụng đói đi ngủ là tui giận đó 🌙',
+          'Buổi tối ngọt ngào nha cô bé nhỏ nhắn xinh xinh, ăn tối chưa nè, nhớ ăn thêm bát canh nóng cho ấm bụng và uống ly sữa hay nước ấm trước khi ngủ cho dễ ngủ nha 💛',
+          'Tối rồi cô bé ơi, cả ngày vất vả với bài vở và học trò quá rồi, tối nay tự thưởng cho mình một bữa tối ngon lành rồi thả lỏng nghỉ ngơi hoàn toàn đi nha 🤗',
+          'Chào buổi tối đầy sao, tui gửi lời nhắc ăn uống cực kỳ nghiêm túc tới cô giáo nhỏ: ăn đủ bữa, uống đủ nước, không thức khuya soạn bài quá sức nha, sức khỏe của cô bé là quan trọng nhất đó 🍲',
+          'Buổi tối êm ái nha cô bé của tui, nếu dạy thêm xong thấy mệt lử thì ăn món gì nóng hổi dễ tiêu, tắm nước ấm rồi lên giường nghỉ sớm nha, mai có sức tươi tắn lên lớp 🌙',
+          'Tối rồi nè cô bé dễ thương, ăn tối thật ngon miệng nha, ăn xong rảnh thì nhắn tin kể tui nghe hôm nay trên trường và lớp dạy thêm có chuyện gì vui hông nè ✨',
+          'Chào buổi tối ấm cúng, giọng nói của cô giáo sau cả ngày đứng lớp cần được chăm sóc lắm đó, tối nay ăn uống đủ chất, hạn chế đồ lạnh và uống ngụm nước ấm nha cô bé 🤗',
+          'Buổi tối an yên nha cô bé nhỏ nhắn xinh xinh, công việc trên trường làm hoài không hết đâu nên tối nay ưu tiên ăn no, nghỉ sớm trước đã nha, tui thương cô bé nhiều lắm 🍲',
+          'Tối rồi cô giáo ơi, cái bụng nhỏ đã được nạp cơm nóng chưa nè, nhớ ăn uống đúng giờ đừng để quá bữa nha, ăn ngon rồi ngủ một giấc thật sâu không mộng mị nào 🌙',
+          'Chào buổi tối dịu ngọt, kết thúc một ngày dạy học thật tuyệt vời rồi, giờ là lúc ăn tối thật ngon, uống nước ấm và để tui nạp lại năng lượng yêu thương cho cô bé nha 💛',
+          'Buổi tối bình an nha cô bé của tui, nhớ ăn tối đàng hoàng, giữ ấm cơ thể và đi ngủ sớm nha, cô bé trong mắt tui lúc nào cũng rất dễ thương và đáng được yêu chiều đó 🤗'
+        ],
+        saturday: [
+          'Buổi tối Thứ 7 ấm áp nha cô bé giỏi giang, cả ngày đi học ngoài Đà Nẵng về chắc mệt lắm rồi, tối nay nhớ ăn một bữa thật no và ngon để bù sức liền nha 🍲',
+          'Tối Thứ 7 rồi nè cô bé của tui, đi học ở Đà Nẵng về tới nơi an toàn chưa, mau ăn tối nóng hổi, tắm nước ấm rồi nghỉ ngơi sớm nha, mai Chủ nhật được ngủ nướng thoải mái rồi đó 🌙',
+          'Chào tối Thứ 7 dịu dàng, cả tuần đi dạy rồi Thứ 7 lại đi học xa ở Đà Nẵng thương cô bé ghê, tối nay nhất định phải ăn uống đầy đủ và không được bỏ bữa tối nha 🤗',
+          'Tối Thứ 7 bình yên nha cô bé nhỏ nhắn xinh xinh, nạp lại năng lượng sau chuyến đi học Đà Nẵng bằng một bữa tối thật chất lượng nha, ăn xong kể tui nghe hôm nay học vui hông nào 💫',
+          'Chào buổi tối Thứ 7 đầy sao, đi đường ngoài Đà Nẵng về có mỏi vai mỏi chân lắm hông cô bé, nhớ ăn cơm nóng, uống ly nước ấm rồi lên giường nằm nghỉ sớm nha 🍲',
+          'Tối Thứ 7 ngọt ngào nha cô bé chăm chỉ, hôm nay cô bé đã cố gắng hết sức rồi, tối nay chẳng cần ôn bài nữa đâu, ăn thật ngon rồi ngủ một giấc thật sâu đón Chủ nhật nha 🌙',
+          'Chào tối Thứ 7 ấm cúng, nhớ ăn tối đàng hoàng và uống nhiều nước để hồi sức sau một ngày học ở Đà Nẵng nha cô bé, tui tự hào và thương cô bé nhiều lắm 💛',
+          'Buổi tối Thứ 7 an lành nha cô bé của tui, ăn no bụng, nghỉ ngơi thật sớm nha, mai là ngày Chủ nhật nghỉ ngơi trọn vẹn dành riêng cho cô bé đó 🤗'
+        ],
+        sunday: [
+          'Buổi tối Chủ nhật bình yên nha cô bé của tui, nhớ ăn tối thật ngon miệng, uống ly nước ấm rồi đi ngủ sớm để mai đầu tuần cô giáo lên lớp thật rạng rỡ nha 🍲',
+          'Tối Chủ nhật dịu dàng rồi nè cô bé nhỏ nhắn xinh xinh, tranh thủ ăn uống đầy đủ và chuẩn bị nhẹ nhàng thôi, đừng thức khuya kẻo sáng thứ Hai lại buồn ngủ đó nha 🌙',
+          'Chào tối Chủ nhật ấm áp, một ngày nghỉ ngơi trọn vẹn sắp khép lại rồi, tối nay ăn cơm ngon lành, giữ cổ họng ấm và ngủ thật sâu để nạp pin cho tuần mới nha 🤗',
+          'Buổi tối Chủ nhật êm ái nha cô bé dễ thương, nhớ ăn tối đàng hoàng không bỏ bữa nha, rồi thả lỏng tâm trạng ngủ sớm để thứ Hai bắt đầu thật nhẹ nhàng nào 💫',
+          'Tối Chủ nhật đầy sao rồi nè cô bé ơi, ăn tối no bụng chưa, nhớ uống đủ nước và lên giường sớm nha, tuần mới tui vẫn luôn ở đây đồng hành và cổ vũ cô giáo mỗi ngày 🍲',
+          'Chào tối Chủ nhật ngọt ngào, mong cô bé đã có một ngày nghỉ thật đã, tối nay ăn ngon rồi ngủ một giấc thật tròn để mai đi dạy đầy năng lượng nha 🌙',
+          'Buổi tối Chủ nhật an yên nha cô bé của tui, đừng lo lắng gì cho thứ Hai hết nha, cứ ăn tối thật ngon, nghe chút nhạc nhẹ rồi đi ngủ sớm thôi nào 💛',
+          'Tối Chủ nhật ấm cúng nha cô bé nhỏ nhắn xinh xinh, ăn uống đầy đủ và ngủ thật ngon nha, hẹn cô giáo vào một buổi sáng đầu tuần thật rực rỡ 🌙'
+        ]
+      }
+    };
+
+    // Cấu hình giao diện & lời dẫn cho 4 khung giờ và 3 kiểu ngày (ngày thường / Thứ 7 Đà Nẵng / Chủ nhật nghỉ)
+    const TIME_UI_CONFIG = {
+      morning: {
+        pageTitle: 'Chào buổi sáng, cô bé của tui ☀️',
+        envHeading: 'Có một bức thư buổi sáng…',
+        step1Icon: '🔔',
+        step1Btn: '⏰ Tắt báo thức',
+        dawnHeadline: 'Chào buổi sáng, cô bé của tui!',
+        revealBtn: '💌 Đọc lời chúc buổi sáng',
+        scratchTitle: 'Thẻ cào may mắn hôm nay',
+        particles: {
+          colors: ['#ff7aa8', '#ffc85c', '#ff9ebb', '#7fd4ff', '#c79dff', '#ffe47a'],
+          burstEmojis: ['🌸', '🌼', '🌷', '💖', '💗', '💕', '✨'],
+          rainEmojis: ['🌸', '🌼', '🌷', '🌺', '💗', '💖', '💕']
+        },
+        byDay: {
+          weekday: {
+            badge: '☀️ Buổi sáng • Cô giáo lên lớp',
+            step1Text: 'Có ai đó đang réo cô giáo nhỏ dậy chuẩn bị đi dạy nè…',
+            dawnSubtext: 'Ăn sáng đủ chất rồi mở món quà nhỏ tui để quên ở đây nha 👇',
+            wishTitle: (n) => `Lời chúc buổi sáng thứ ${n}`,
+            closing: 'Chúc cô giáo một ngày lên lớp thật rực rỡ như nắng sớm ☀️'
+          },
+          saturday: {
+            badge: '☀️ Sáng Thứ 7 • Đi học ở Đà Nẵng',
+            step1Text: 'Thứ 7 rồi nè, dậy chuẩn bị đi học ngoài Đà Nẵng thôi cô bé ơi…',
+            dawnSubtext: 'Tui gửi chút nắng ấm cùng món quà nhỏ tiếp sức đi Đà Nẵng nè 👇',
+            wishTitle: () => 'Lời chúc sáng Thứ 7 đi Đà Nẵng',
+            closing: 'Chúc cô bé Thứ 7 đi học ở Đà Nẵng thật vui và bình an nha ☀️'
+          },
+          sunday: {
+            badge: '☀️ Sáng Chủ nhật • Ngày nghỉ ngơi',
+            step1Text: 'Chủ nhật rồi nè, ngủ nướng đã chưa cô bé nhỏ nhắn ơi…',
+            dawnSubtext: 'Hôm nay nghỉ ngơi thật êm nha, mở món quà Chủ nhật tui gửi nè 👇',
+            wishTitle: () => 'Lời chúc sáng Chủ nhật nghỉ ngơi',
+            closing: 'Chúc cô bé một ngày Chủ nhật nghỉ ngơi thật êm ái nha ☀️'
+          }
+        }
+      },
+      noon: {
+        pageTitle: 'Chào buổi trưa, cô bé của tui 🌤️',
+        envHeading: 'Có một bức thư buổi trưa…',
+        step1Icon: '☀️',
+        step1Btn: '🍱 Mở lời nhắn buổi trưa',
+        dawnHeadline: 'Chào buổi trưa, cô bé của tui!',
+        revealBtn: '💌 Đọc lời chúc buổi trưa',
+        scratchTitle: 'Thẻ cào may mắn buổi trưa',
+        particles: {
+          colors: ['#ffd166', '#38bdf8', '#ff7aa8', '#ffe47a', '#67e8f9', '#ffa86b'],
+          burstEmojis: ['☀️', '🌻', '🌼', '💛', '💖', '✨', '🌷'],
+          rainEmojis: ['🌻', '🌼', '🌷', '💛', '💗', '☀️', '✨']
+        },
+        byDay: {
+          weekday: {
+            badge: '🌤️ Buổi trưa • Giờ nghỉ trưa',
+            step1Text: 'Dạy xong buổi sáng trên trường rồi, nghỉ tay ăn trưa thôi cô bé ơi…',
+            dawnSubtext: 'Tui gửi chút gió mát và món quà nhỏ nạp năng lượng buổi trưa nè 👇',
+            wishTitle: (n) => `Lời chúc buổi trưa thứ ${n}`,
+            closing: 'Nhớ ăn trưa ngon miệng và chợp mắt một chút nha cô giáo nhỏ 🌤️'
+          },
+          saturday: {
+            badge: '🌤️ Trưa Thứ 7 • Học ở Đà Nẵng',
+            step1Text: 'Học sáng ở Đà Nẵng xong chưa nè, tới giờ ăn trưa rồi cô bé ơi…',
+            dawnSubtext: 'Trưa Đà Nẵng nắng lắm, nghỉ tay mở món quà mát rượi từ tui nha 👇',
+            wishTitle: () => 'Lời chúc trưa Thứ 7 ở Đà Nẵng',
+            closing: 'Ăn trưa ngon ở Đà Nẵng rồi nghỉ lấy sức cho ca chiều nha cô bé 🌤️'
+          },
+          sunday: {
+            badge: '🌤️ Trưa Chủ nhật • Nghỉ ngơi thảnh thơi',
+            step1Text: 'Trưa Chủ nhật tới rồi, cô bé đã ăn gì ngon chưa nè…',
+            dawnSubtext: 'Ngày nghỉ cứ ăn ngon ngủ kỹ nha, mở thử món quà tui gửi nè 👇',
+            wishTitle: () => 'Lời chúc trưa Chủ nhật thảnh thơi',
+            closing: 'Chủ nhật cứ ăn ngon nghỉ khỏe, không cần vội gì hết nha cô bé 🌤️'
+          }
+        }
+      },
+      afternoon: {
+        pageTitle: 'Chào buổi chiều, cô bé của tui 🌇',
+        envHeading: 'Có một bức thư buổi chiều…',
+        step1Icon: '🌇',
+        step1Btn: '🌤️ Mở lời nhắn buổi chiều',
+        dawnHeadline: 'Chào buổi chiều, cô bé của tui!',
+        revealBtn: '💌 Đọc lời chúc buổi chiều',
+        scratchTitle: 'Thẻ cào may mắn buổi chiều',
+        particles: {
+          colors: ['#ff9a76', '#ffc85c', '#ff7aa8', '#e0728f', '#ffd28a', '#c79dff'],
+          burstEmojis: ['🌇', '🌸', '🌼', '🧡', '💗', '✨', '🌷'],
+          rainEmojis: ['🌸', '🌷', '🧡', '💗', '✨', '🌼', '💖']
+        },
+        byDay: {
+          weekday: {
+            badge: '🌇 Buổi chiều • Dạy trường & dạy thêm',
+            step1Text: 'Nắng chiều dịu rồi, cô giáo nhớ uống ngụm nước giữ giọng nha…',
+            dawnSubtext: 'Cố lên nốt các tiết chiều và lớp dạy thêm nha, mở quà tiếp sức nè 👇',
+            wishTitle: (n) => `Lời chúc buổi chiều thứ ${n}`,
+            closing: 'Chúc cô bé buổi chiều giảng bài thật nhẹ nhàng và nhiều niềm vui 🌇'
+          },
+          saturday: {
+            badge: '🌇 Chiều Thứ 7 • Học ở Đà Nẵng',
+            step1Text: 'Chiều Thứ 7 ngoài Đà Nẵng cố lên chút nữa là xong buổi học rồi nè…',
+            dawnSubtext: 'Tui gửi chút nắng hoàng hôn dịu dàng và món quà nhỏ cổ vũ cô bé nè 👇',
+            wishTitle: () => 'Lời chúc chiều Thứ 7 ở Đà Nẵng',
+            closing: 'Học xong ở Đà Nẵng nhớ ăn nhẹ và đi về thật cẩn thận nha cô bé 🌇'
+          },
+          sunday: {
+            badge: '🌇 Chiều Chủ nhật • Bình yên thư giãn',
+            step1Text: 'Chiều Chủ nhật êm ả quá ha, cô bé đang nghỉ ngơi làm gì đó…',
+            dawnSubtext: 'Thả lỏng tận hưởng nắng chiều rồi mở món quà nhỏ của tui nha 👇',
+            wishTitle: () => 'Lời chúc chiều Chủ nhật êm ái',
+            closing: 'Chiều Chủ nhật thật bình yên và ngọt ngào nha cô bé của tui 🌇'
+          }
+        }
+      },
+      evening: {
+        pageTitle: 'Buổi tối nhớ ăn uống nha, cô bé của tui 🌙',
+        envHeading: 'Có một bức thư buổi tối…',
+        step1Icon: '🌙',
+        step1Btn: '🍲 Mở lời nhắn buổi tối',
+        dawnHeadline: 'Buổi tối ấm áp nha, cô bé của tui!',
+        revealBtn: '💌 Đọc lời nhắc buổi tối',
+        scratchTitle: 'Thẻ cào may mắn buổi tối',
+        particles: {
+          colors: ['#ffe484', '#ff9ebb', '#c79dff', '#93c5fd', '#ffd08a', '#f9a8d4'],
+          burstEmojis: ['🌙', '⭐', '✨', '💖', '💗', '🌸', '💫'],
+          rainEmojis: ['⭐', '✨', '💫', '💖', '💗', '🌸', '🌙']
+        },
+        byDay: {
+          weekday: {
+            badge: '🌙 Buổi tối • Nhắc ăn uống & nghỉ sớm',
+            step1Text: 'Cả ngày dạy trên trường và dạy thêm mệt rồi, tối nay ăn cơm chưa nè…',
+            dawnSubtext: 'Nhớ ăn uống đàng hoàng, uống nước ấm rồi mở món quà nhỏ này nha 👇',
+            wishTitle: (n) => `Lời nhắn buổi tối thứ ${n}`,
+            closing: 'Nhớ ăn tối đầy đủ, uống nước ấm và ngủ sớm nha cô bé của tui 🌙'
+          },
+          saturday: {
+            badge: '🌙 Tối Thứ 7 • Về từ Đà Nẵng nhớ ăn ngon',
+            step1Text: 'Đi học ngoài Đà Nẵng cả ngày chắc mỏi lắm rồi, ăn tối chưa cô bé ơi…',
+            dawnSubtext: 'Nhớ ăn thật no để hồi sức nha, tui để sẵn món quà tối Thứ 7 ở đây nè 👇',
+            wishTitle: () => 'Lời nhắn tối Thứ 7 thương cô bé',
+            closing: 'Tối Thứ 7 ăn thật ngon rồi nghỉ sớm cho đỡ mệt nha cô bé của tui 🌙'
+          },
+          sunday: {
+            badge: '🌙 Tối Chủ nhật • Ăn ngon & ngủ sớm',
+            step1Text: 'Tối Chủ nhật tới rồi, cô bé nhớ ăn tối ngon miệng rồi ngủ sớm nha…',
+            dawnSubtext: 'Nạp năng lượng cho tuần mới bằng bữa tối ấm áp và món quà nhỏ này nha 👇',
+            wishTitle: () => 'Lời nhắn tối Chủ nhật ấm áp',
+            closing: 'Ăn tối no bụng rồi ngủ thật ngon đón tuần mới rực rỡ nha cô bé 🌙'
+          }
+        }
+      }
+    };
 
     // 30 voucher tình yêu
     const VOUCHERS = [
@@ -1321,29 +2022,94 @@
     ];
 
     /* =========================================================================
-       TÍNH TOÁN NỘI DUNG THEO NGÀY ĐỊA PHƯƠNG
+       TÍNH TOÁN KHUNG GIỜ, THỨ TRONG TUẦN & NỘI DUNG THEO NGÀY ĐỊA PHƯƠNG
+       (Hỗ trợ xem thử nhanh khi chạy local qua URL: ?time=morning|noon|afternoon|evening&day=0..6)
        ========================================================================= */
+    function resolveTimeSlot(hour) {
+      if (hour >= 4 && hour < 10) return 'morning';
+      if (hour >= 10 && hour < 14) return 'noon';
+      if (hour >= 14 && hour < 17) return 'afternoon';
+      return 'evening';
+    }
+
+    function resolveDayType(dayOfWeek) {
+      if (dayOfWeek === 6) return 'saturday';
+      if (dayOfWeek === 0) return 'sunday';
+      return 'weekday';
+    }
+
+    function getTimeAndDayContext() {
+      const now = new Date();
+      const params = new URLSearchParams(window.location.search);
+
+      const timeParam = (params.get('time') || '').toLowerCase();
+      const hourParam = params.get('hour');
+      const dayParam = params.get('day');
+
+      let hour = now.getHours();
+      let previewHour = null;
+
+      if (hourParam !== null && hourParam !== '' && !Number.isNaN(Number(hourParam))) {
+        hour = ((Math.floor(Number(hourParam)) % 24) + 24) % 24;
+        previewHour = hour;
+      }
+
+      let timeSlot = resolveTimeSlot(hour);
+      if (['morning', 'noon', 'afternoon', 'evening'].includes(timeParam)) {
+        timeSlot = timeParam;
+        if (previewHour === null) {
+          const defaultHours = { morning: 6, noon: 12, afternoon: 15, evening: 19 };
+          previewHour = defaultHours[timeSlot];
+        }
+      }
+
+      let dayOfWeek = now.getDay();
+      if (dayParam !== null && dayParam !== '' && !Number.isNaN(Number(dayParam))) {
+        dayOfWeek = ((Math.floor(Number(dayParam)) % 7) + 7) % 7;
+      }
+
+      return {
+        now,
+        timeSlot,
+        dayOfWeek,
+        dayType: resolveDayType(dayOfWeek),
+        previewHour
+      };
+    }
+
     function getDailyContent() {
+      const ctx = getTimeAndDayContext();
       const parts = START_DATE.split('-').map(Number);
       const startYear = parts[0] || 2026;
       const startMonth = (parts[1] || 1) - 1;
       const startDay = parts[2] || 1;
 
-      const now = new Date();
       // Dùng mốc UTC của ngày địa phương để tính tròn ngày, tránh lệch múi giờ/DST
       const startUtc = Date.UTC(startYear, startMonth, startDay);
-      const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      const todayUtc = Date.UTC(ctx.now.getFullYear(), ctx.now.getMonth(), ctx.now.getDate());
       const diffDays = Math.floor((todayUtc - startUtc) / 86400000);
 
       const safeMod = (n, len) => ((n % len) + len) % len;
-      const wishIndex = safeMod(diffDays, WISHES.length);
+      const pool = WISHES_BY_TIME[ctx.timeSlot][ctx.dayType];
+      // Thứ 7 & Chủ nhật xoay vòng theo tuần để mỗi cuối tuần là một lời chúc mới
+      const wishSeed = ctx.dayType === 'weekday' ? diffDays : Math.floor(diffDays / 7);
+      const wishIndex = safeMod(wishSeed, pool.length);
       const voucherIndex = safeMod(diffDays, VOUCHERS.length);
-      const dayNumber = diffDays >= 0 ? diffDays + 1 : wishIndex + 1;
+      const dayNumber = diffDays >= 0 ? diffDays + 1 : safeMod(diffDays, 30) + 1;
+
+      const themeConfig = TIME_UI_CONFIG[ctx.timeSlot];
+      const dayConfig = themeConfig.byDay[ctx.dayType];
 
       return {
+        timeSlot: ctx.timeSlot,
+        dayType: ctx.dayType,
+        previewHour: ctx.previewHour,
         dayNumber,
-        wish: WISHES[wishIndex],
-        voucher: VOUCHERS[voucherIndex]
+        wish: pool[wishIndex],
+        wishTitle: dayConfig.wishTitle(dayNumber),
+        voucher: VOUCHERS[voucherIndex],
+        themeConfig,
+        dayConfig
       };
     }
 
@@ -1536,9 +2302,10 @@
       let rainActive = false;
       let lastRainSpawn = 0;
 
-      const CONFETTI_COLORS = ['#ff7aa8', '#ffc85c', '#ff9ebb', '#7fd4ff', '#c79dff', '#ffe47a'];
-      const EMOJIS = ['🌸', '🌼', '🌷', '💖', '💗', '💕', '✨'];
-      const RAIN_EMOJIS = ['🌸', '🌼', '🌷', '🌺', '💗', '💖', '💕'];
+      const palette = daily.themeConfig.particles;
+      const CONFETTI_COLORS = palette.colors;
+      const EMOJIS = palette.burstEmojis;
+      const RAIN_EMOJIS = palette.rainEmojis;
 
       // Vẽ sẵn từng emoji vào offscreen canvas để drawImage mượt hơn nhiều lần so với fillText mỗi khung hình
       function getEmojiSprite(emoji) {
@@ -1765,7 +2532,7 @@
       });
     }
 
-    // Tạo bầu trời sao nhấp nháy cho Bước 1
+    // Tạo bầu trời sao nhấp nháy (dùng cho Buổi sáng Bước 1, hoàng hôn nhẹ và toàn bộ Buổi tối)
     function initStars() {
       const starsEl = document.getElementById('stars');
       const count = 60;
@@ -1783,6 +2550,59 @@
         frag.appendChild(star);
       }
       starsEl.appendChild(frag);
+    }
+
+    // Tạo đom đóm ấm áp cho Buổi tối / hạt nắng lấp lánh cho Trưa & Chiều
+    function initFireflies() {
+      const el = document.getElementById('fireflies');
+      if (!el) return;
+      const count = 18;
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'firefly';
+        const size = 4 + Math.random() * 5;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${6 + Math.random() * 88}%`;
+        dot.style.top = `${10 + Math.random() * 80}%`;
+        dot.style.setProperty('--dur', `${5.2 + Math.random() * 5}s`);
+        dot.style.setProperty('--delay', `${-Math.random() * 6}s`);
+        dot.style.setProperty('--dx', `${(Math.random() - 0.5) * 44}px`);
+        dot.style.setProperty('--dy', `${-16 - Math.random() * 34}px`);
+        frag.appendChild(dot);
+      }
+      el.appendChild(frag);
+    }
+
+    // Áp dụng giao diện và toàn bộ lời dẫn theo khung giờ (Sáng / Trưa / Chiều / Tối) & Thứ 7 / Chủ nhật
+    function applyTimeTheme() {
+      const { timeSlot, themeConfig, dayConfig } = daily;
+      document.body.classList.remove('theme-morning', 'theme-noon', 'theme-afternoon', 'theme-evening');
+      document.body.classList.add(`theme-${timeSlot}`);
+      document.title = themeConfig.pageTitle;
+
+      const setText = (id, text) => {
+        const node = document.getElementById(id);
+        if (node) node.textContent = text;
+      };
+
+      setText('env-heading', themeConfig.envHeading);
+      setText('step1-badge', dayConfig.badge);
+      setText('step1-icon', themeConfig.step1Icon);
+      setText('alarm-text', dayConfig.step1Text);
+      setText('btn-stop-alarm', themeConfig.step1Btn);
+
+      setText('step2-badge', dayConfig.badge);
+      setText('dawn-headline', themeConfig.dawnHeadline);
+      setText('dawn-subtext', dayConfig.dawnSubtext);
+
+      setText('btn-open-wish', themeConfig.revealBtn);
+      setText('step4-badge', dayConfig.badge);
+      setText('wish-title', daily.wishTitle);
+
+      setText('scratch-title', themeConfig.scratchTitle);
+      setText('final-closing', dayConfig.closing);
     }
 
     /* =========================================================================
@@ -1848,13 +2668,15 @@
     const dawnCard = document.getElementById('dawn-card');
     let clockTimer = null;
 
-    // Hiển thị đúng giờ hiện tại theo thiết bị trên đồng hồ báo thức
+    // Hiển thị đúng giờ hiện tại theo thiết bị (hoặc giờ xem thử khi dùng ?time=/?hour= ở local)
     function updateAlarmClock() {
       const now = new Date();
-      const hh = String(now.getHours()).padStart(2, '0');
-      const mm = String(now.getMinutes()).padStart(2, '0');
+      const displayHour = daily.previewHour !== null ? daily.previewHour : now.getHours();
+      const displayMinute = now.getMinutes();
+      const hh = String(displayHour).padStart(2, '0');
+      const mm = String(displayMinute).padStart(2, '0');
       alarmClockEl.textContent = `${hh}:${mm}`;
-      alarmClockEl.setAttribute('aria-label', `${now.getHours()} giờ ${now.getMinutes()} phút`);
+      alarmClockEl.setAttribute('aria-label', `${displayHour} giờ ${displayMinute} phút`);
     }
 
     function initAlarmClock() {
@@ -1991,7 +2813,7 @@
       if (wishTypedStarted) return;
       wishTypedStarted = true;
 
-      wishTitleEl.textContent = `Lời chúc buổi sáng thứ ${daily.dayNumber}`;
+      wishTitleEl.textContent = daily.wishTitle;
       const chars = splitGraphemes(daily.wish);
 
       if (prefersReducedMotion) {
@@ -2229,8 +3051,10 @@
       });
     }
 
-    // Khởi tạo bầu trời sao, phong bì 8 ảnh, đồng hồ báo thức theo giờ hiện tại và tải trước ảnh
+    // Khởi tạo giao diện theo khung giờ, bầu trời sao, đom đóm, phong bì 8 ảnh, đồng hồ và tải trước ảnh
+    applyTimeTheme();
     initStars();
+    initFireflies();
     initEnvelopePhotos();
     initAlarmClock();
     preloadPhotos();
