@@ -546,7 +546,7 @@
     .cloud-4::after { width: 34px; height: 34px; top: -14px; right: 16px; }
 
     /* =========================================================================
-       BƯỚC 3: TẦNG 8 TẤM ẢNH POLAROID
+       BƯỚC 3: TẦNG 8 TẤM ẢNH KỶ NIỆM (5 PHONG CÁCH & HIỆU ỨNG THEO TỪNG BUỔI)
        ========================================================================= */
     .polaroid-layer {
       position: fixed;
@@ -554,6 +554,7 @@
       z-index: 6;
       pointer-events: none;
       overflow: hidden;
+      perspective: 900px;
     }
 
     .polaroid {
@@ -561,10 +562,6 @@
       left: 50%;
       top: 50%;
       width: clamp(66px, 16vw, 108px);
-      padding: 6px 6px 18px;
-      background: #fffdfb;
-      border-radius: 6px;
-      box-shadow: 0 10px 24px rgba(74, 44, 90, 0.2);
       transform: translate(-50%, -50%) scale(0.18) rotate(0deg);
       opacity: 0;
       transition:
@@ -580,6 +577,15 @@
       transform: translate(-50%, -50%) scale(1) rotate(var(--rot, 0deg));
     }
 
+    .polaroid-inner {
+      position: relative;
+      width: 100%;
+      padding: 6px 6px 18px;
+      background: #fffdfb;
+      border-radius: 6px;
+      box-shadow: 0 10px 24px rgba(74, 44, 90, 0.2);
+    }
+
     .polaroid-photo {
       position: relative;
       width: 100%;
@@ -590,6 +596,149 @@
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    /* --- Buổi trưa: Khung tròn huy hiệu ánh nắng rơi từ trời & bồng bềnh --- */
+    body.theme-noon .polaroid {
+      transform: translate(-50%, -50%) scale(0.55) rotate(-18deg);
+      transition:
+        left 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+        top 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.55s ease;
+    }
+
+    body.theme-noon .polaroid.is-landed {
+      transform: translate(-50%, -50%) scale(1) rotate(var(--rot, 0deg));
+    }
+
+    body.theme-noon .polaroid-inner {
+      padding: 5px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fffdf4 0%, #ffe694 52%, #ffffff 100%);
+      box-shadow:
+        0 10px 26px rgba(255, 184, 48, 0.36),
+        0 0 0 2px rgba(255, 255, 255, 0.92);
+      animation: photoBob var(--float-dur, 4.2s) ease-in-out var(--float-delay, 0s) infinite;
+    }
+
+    body.theme-noon .polaroid-photo {
+      border-radius: 50%;
+    }
+
+    /* --- Buổi chiều: Dải phim hoàng hôn trượt từ 2 bên & lật 3D đung đưa --- */
+    body.theme-afternoon .polaroid {
+      transform: translate(-50%, -50%) scale(0.68) rotateY(155deg);
+      transition:
+        left 1.08s cubic-bezier(0.22, 1, 0.36, 1),
+        top 1.08s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.08s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.5s ease;
+    }
+
+    body.theme-afternoon .polaroid.is-landed {
+      transform: translate(-50%, -50%) scale(1) rotateY(0deg) rotate(var(--rot, 0deg));
+    }
+
+    body.theme-afternoon .polaroid-inner {
+      padding: 10px 6px 14px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #fff8ef 0%, #ffebd6 100%);
+      border: 1.5px solid rgba(255, 174, 120, 0.72);
+      box-shadow: 0 12px 26px rgba(102, 36, 68, 0.28);
+      animation: photoSway var(--float-dur, 4.8s) ease-in-out var(--float-delay, 0s) infinite;
+    }
+
+    body.theme-afternoon .polaroid-inner::before {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 10px;
+      right: 10px;
+      height: 3px;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(232, 128, 92, 0.55) 0 5px,
+        transparent 5px 10px
+      );
+      border-radius: 2px;
+    }
+
+    /* --- Buổi tối: Quạt ảnh xoáy tròn ánh sao phát sáng --- */
+    body.theme-evening .polaroid {
+      transform: translate(-50%, -50%) scale(0.12) rotate(var(--spin-start, -165deg));
+      transition:
+        left 1.15s cubic-bezier(0.18, 1, 0.32, 1),
+        top 1.15s cubic-bezier(0.18, 1, 0.32, 1),
+        transform 1.15s cubic-bezier(0.18, 1, 0.32, 1),
+        opacity 0.55s ease;
+    }
+
+    body.theme-evening .polaroid.is-landed {
+      transform: translate(-50%, -50%) scale(1) rotate(var(--rot, 0deg));
+    }
+
+    body.theme-evening .polaroid-inner {
+      padding: 6px 6px 14px;
+      border-radius: 12px;
+      background: rgba(255, 250, 245, 0.94);
+      border: 1.5px solid rgba(255, 224, 152, 0.88);
+      box-shadow:
+        0 10px 26px rgba(8, 10, 36, 0.45),
+        0 0 18px rgba(255, 220, 140, 0.38);
+      animation: photoGlow var(--float-dur, 4.4s) ease-in-out var(--float-delay, 0s) infinite;
+    }
+
+    body.theme-evening .polaroid-inner::after {
+      content: "✨";
+      position: absolute;
+      top: -9px;
+      right: -7px;
+      font-size: 0.92rem;
+      filter: drop-shadow(0 2px 6px rgba(255, 220, 120, 0.8));
+    }
+
+    body.theme-evening .polaroid-photo {
+      border-radius: 7px;
+    }
+
+    /* --- Đêm khuya: Khung đèn lồng mộng mơ trôi êm từ đáy lên --- */
+    body.theme-night .polaroid {
+      transform: translate(-50%, -50%) scale(0.74) rotate(0deg);
+      transition:
+        left 1.45s cubic-bezier(0.16, 1, 0.3, 1),
+        top 1.45s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1.45s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.9s ease;
+    }
+
+    body.theme-night .polaroid.is-landed {
+      transform: translate(-50%, -50%) scale(1) rotate(var(--rot, 0deg));
+    }
+
+    body.theme-night .polaroid-inner {
+      padding: 6px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(247, 239, 255, 0.95), rgba(255, 244, 228, 0.92));
+      border: 1.5px solid rgba(214, 194, 255, 0.85);
+      box-shadow:
+        0 10px 28px rgba(4, 6, 26, 0.55),
+        0 0 22px rgba(196, 174, 255, 0.34);
+      animation: dreamDrift var(--float-dur, 5.6s) ease-in-out var(--float-delay, 0s) infinite;
+    }
+
+    body.theme-night .polaroid-inner::after {
+      content: "🌙";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.85rem;
+      filter: drop-shadow(0 2px 6px rgba(255, 236, 175, 0.75));
+    }
+
+    body.theme-night .polaroid-photo {
+      border-radius: 13px;
     }
 
     .polaroid-fallback {
@@ -1497,6 +1646,26 @@
       70% { transform: translate(calc(var(--dx, 14px) * -0.6), calc(var(--dy, -22px) * 0.45)) scale(0.95); opacity: 0.65; }
     }
 
+    @keyframes photoBob {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-7px) scale(1.035); }
+    }
+
+    @keyframes photoSway {
+      0%, 100% { transform: rotate(-2.5deg) translateY(0px); }
+      50% { transform: rotate(2.5deg) translateY(-5px); }
+    }
+
+    @keyframes photoGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 10px 26px rgba(8, 10, 36, 0.45), 0 0 16px rgba(255, 220, 140, 0.35); }
+      50% { transform: scale(1.03); box-shadow: 0 12px 28px rgba(8, 10, 36, 0.45), 0 0 26px rgba(255, 228, 155, 0.65); }
+    }
+
+    @keyframes dreamDrift {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-9px) rotate(1.5deg); }
+    }
+
     /* Điều chỉnh cho màn hình điện thoại thấp */
     @media (max-height: 680px) {
       .envelope {
@@ -1505,7 +1674,13 @@
       }
       .polaroid {
         width: clamp(54px, 13vw, 76px);
+      }
+      .polaroid-inner {
         padding: 4px 4px 12px;
+      }
+      body.theme-noon .polaroid-inner,
+      body.theme-night .polaroid-inner {
+        padding: 4px;
       }
       .card {
         padding: 18px 18px;
@@ -1726,10 +1901,53 @@
       'https://res.cloudinary.com/drsjl5v1l/image/upload/v1797171273/d45c88cf5579d5278c68_ae3jps.jpg'
     ];
 
-    const ALARM_MUSIC = 'https://res.cloudinary.com/drsjl5v1l/video/upload/v1797484469/music_for_videos-lullaby-children-inspirational-164248_f2o0h2.mp3'; // Nhạc nền chuông báo thức (Bước 1)
-    const DAWN_MUSIC = 'https://res.cloudinary.com/drsjl5v1l/video/upload/v1797484664/atlasaudio-piano-640324_wsahvy.mp3';  // Nhạc nền khi ông mặt trời xuất hiện (Bước 2)
-    const GIFT_MUSIC = 'https://res.cloudinary.com/drsjl5v1l/video/upload/v1797484820/atlasaudio-love-song-646754_gkysvb.mp3'; // Nhạc nền khi ảnh bay ra & thẻ cào (Bước 3-5)
-    const BIRDS = '';              // Tiếng chim hót kèm thêm nếu muốn (để '' nếu không dùng)
+    const ALARM_MUSIC = 'https://res.cloudinary.com/drsjl5v1l/video/upload/v1797484469/music_for_videos-lullaby-children-inspirational-164248_f2o0h2.mp3'; // Nhạc nền chuông báo thức buổi sáng (Bước 1)
+    const DAWN_MUSIC = 'https://res.cloudinary.com/drsjl5v1l/video/upload/v1797484664/atlasaudio-piano-640324_wsahvy.mp3';  // Nhạc nền bình minh buổi sáng (Bước 2)
+    const GIFT_MUSIC = 'https://res.cloudinary.com/drsjl5v1l/video/upload/v1797484820/atlasaudio-love-song-646754_gkysvb.mp3'; // Nhạc nền mở quà & thẻ cào buổi sáng (Bước 3-5)
+    const NOON_MUSIC = 'https://res.cloudinary.com/drsjl5v1l/video/upload/v1797732952/the_mountain-love-guitar-628398_yveiji.mp3'; // Nhạc nền buổi trưa (10h - 13h59)
+    const AFTERNOON_MUSIC = 'https://res.cloudinary.com/drsjl5v1l/video/upload/v1797733061/nala_subrada-mellow-sunset-chill-447765_axyz2t.mp3'; // Nhạc nền buổi chiều (14h - 16h59)
+    const EVENING_MUSIC = 'https://res.cloudinary.com/drsjl5v1l/video/upload/v1797733154/leberch-soft-piano-soft-piano-music-603947_jxk5uw.mp3'; // Nhạc nền buổi tối (17h - 21h59)
+    const NIGHT_MUSIC = 'https://res.cloudinary.com/drsjl5v1l/video/upload/v1797733243/99instrumentals-lullaby-music-box-620657_t5d3rd.mp3'; // Nhạc nền đêm khuya nhắc đi ngủ (22h - 3h59)
+    const BIRDS = '';              // Tiếng chim hót kèm thêm cho buổi sáng nếu muốn (để '' nếu không dùng)
+
+    // Nhạc nền riêng cho từng buổi (buổi trưa/chiều/tối/khuya tự phát xuyên suốt mượt mà không bị ngắt đoạn)
+    const MUSIC_BY_TIME = {
+      morning: {
+        step1: ALARM_MUSIC,
+        step2: DAWN_MUSIC,
+        step3: GIFT_MUSIC,
+        birds: BIRDS,
+        volumes: { step1: 0.78, step2: 0.45, step3: 0.48, reveal: 0.58 }
+      },
+      noon: {
+        step1: NOON_MUSIC,
+        step2: NOON_MUSIC,
+        step3: NOON_MUSIC,
+        birds: '',
+        volumes: { step1: 0.36, step2: 0.48, step3: 0.54, reveal: 0.62 }
+      },
+      afternoon: {
+        step1: AFTERNOON_MUSIC,
+        step2: AFTERNOON_MUSIC,
+        step3: AFTERNOON_MUSIC,
+        birds: '',
+        volumes: { step1: 0.36, step2: 0.48, step3: 0.54, reveal: 0.62 }
+      },
+      evening: {
+        step1: EVENING_MUSIC,
+        step2: EVENING_MUSIC,
+        step3: EVENING_MUSIC,
+        birds: '',
+        volumes: { step1: 0.34, step2: 0.46, step3: 0.52, reveal: 0.6 }
+      },
+      night: {
+        step1: NIGHT_MUSIC,
+        step2: NIGHT_MUSIC,
+        step3: NIGHT_MUSIC,
+        birds: '',
+        volumes: { step1: 0.3, step2: 0.4, step3: 0.45, reveal: 0.52 }
+      }
+    };
 
     /* =========================================================================
        LỜI CHÚC & NHẮC NHỞ THEO 5 KHUNG GIỜ + LỊCH TRONG TUẦN
@@ -2261,9 +2479,11 @@
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* =========================================================================
-       QUẢN LÝ ÂM THANH (BÁO THỨC -> BÌNH MINH -> ẢNH BAY & THẺ CÀO)
+       QUẢN LÝ ÂM THANH RIÊNG THEO TỪNG BUỔI (CHUYỂN CẢNH & NÂNG ÂM LƯỢNG MƯỢT)
        ========================================================================= */
     const AudioManager = (() => {
+      const musicPlan = MUSIC_BY_TIME[daily.timeSlot] || MUSIC_BY_TIME.morning;
+      const trackCache = new Map();
       let alarmAudio = null;
       let dawnAudio = null;
       let giftAudio = null;
@@ -2273,16 +2493,19 @@
       const failedSet = new WeakSet();
       const fadeFrames = new WeakMap();
 
-      function createTrack(src) {
+      function getOrCreateTrack(src) {
         if (!src || typeof src !== 'string' || !src.trim()) return null;
+        const cleanSrc = src.trim();
+        if (trackCache.has(cleanSrc)) return trackCache.get(cleanSrc);
         const audio = new Audio();
-        audio.src = src.trim();
+        audio.src = cleanSrc;
         audio.loop = true;
         audio.preload = 'auto';
         audio.volume = 0;
         audio.addEventListener('error', () => {
           failedSet.add(audio);
         });
+        trackCache.set(cleanSrc, audio);
         return audio;
       }
 
@@ -2330,7 +2553,12 @@
       function playWithFade(audio, targetVol, durationMs) {
         if (!audio || failedSet.has(audio)) return Promise.resolve(false);
         audio.muted = isMuted;
-        if (audio.paused) audio.volume = 0;
+        // Nếu bản nhạc đang phát sẵn (cùng 1 bài xuyên suốt buổi), chỉ cần nâng/hạ âm lượng mượt
+        if (!audio.paused) {
+          fadeVolume(audio, targetVol, durationMs);
+          return Promise.resolve(true);
+        }
+        audio.volume = 0;
         const p = audio.play();
         if (p && typeof p.then === 'function') {
           return p
@@ -2345,28 +2573,27 @@
       }
 
       function ensureTracks() {
-        if (!alarmAudio) alarmAudio = createTrack(ALARM_MUSIC);
-        if (!dawnAudio) dawnAudio = createTrack(DAWN_MUSIC);
-        if (!giftAudio) giftAudio = createTrack(GIFT_MUSIC);
-        if (!birdsAudio) birdsAudio = createTrack(BIRDS);
+        if (!alarmAudio) alarmAudio = getOrCreateTrack(musicPlan.step1);
+        if (!dawnAudio) dawnAudio = getOrCreateTrack(musicPlan.step2);
+        if (!giftAudio) giftAudio = getOrCreateTrack(musicPlan.step3);
+        if (!birdsAudio) birdsAudio = getOrCreateTrack(musicPlan.birds);
       }
 
-      // Bước 1: Phát nhạc nền chuông báo thức (nếu trình duyệt chặn tự phát thì bật ngay khi chạm)
+      // Bước 1: Phát nhạc mở màn theo đúng khung giờ
       function startAlarm() {
         currentStage = 'alarm';
         ensureTracks();
         if (!alarmAudio) return;
 
-        playWithFade(alarmAudio, 0.78, 1600).then((started) => {
+        playWithFade(alarmAudio, musicPlan.volumes.step1, 1600).then((started) => {
           if (started || currentStage !== 'alarm') return;
           const unlockAlarm = (e) => {
-            // Nếu cô bé bấm nút tắt báo thức hoặc nút loa thì để handler riêng của nút xử lý
             if (e.target && e.target.closest && e.target.closest('#btn-stop-alarm, #audio-toggle')) {
               cleanup();
               return;
             }
             if (currentStage === 'alarm' && !isMuted) {
-              playWithFade(alarmAudio, 0.78, 1000);
+              playWithFade(alarmAudio, musicPlan.volumes.step1, 1000);
             }
             cleanup();
           };
@@ -2379,45 +2606,46 @@
         });
       }
 
-      // Bước 2: Tắt nhạc báo thức, chuyển mượt sang nhạc nền khi ông mặt trời xuất hiện
+      // Bước 2: Chuyển sang nhạc nền chính của buổi (hoặc giữ nguyên bài & nâng âm lượng mượt)
       function startDawn() {
         currentStage = 'dawn';
         ensureTracks();
-        fadeOutAndPause(alarmAudio, 1200);
-        playWithFade(dawnAudio, 0.45, 3000);
+        if (alarmAudio && alarmAudio !== dawnAudio) {
+          fadeOutAndPause(alarmAudio, 1200);
+        }
+        playWithFade(dawnAudio, musicPlan.volumes.step2, 2600);
         if (birdsAudio) playWithFade(birdsAudio, 0.32, 3600);
       }
 
-      // Bước 3 -> 5: Chuyển mượt sang nhạc nền khi ảnh polaroid bay ra, lời chúc & thẻ cào
+      // Bước 3 -> 5: Nhạc nền khi 8 ảnh bay ra, đọc lời chúc & cào thẻ
       function startGiftAndScratch() {
         currentStage = 'gift';
         ensureTracks();
-        fadeOutAndPause(alarmAudio, 600);
-        fadeOutAndPause(dawnAudio, 1600);
+        if (alarmAudio && alarmAudio !== giftAudio) {
+          fadeOutAndPause(alarmAudio, 600);
+        }
+        if (dawnAudio && dawnAudio !== giftAudio) {
+          fadeOutAndPause(dawnAudio, 1600);
+        }
         if (birdsAudio) fadeOutAndPause(birdsAudio, 1800);
-        playWithFade(giftAudio, 0.48, 2200);
+        playWithFade(giftAudio, musicPlan.volumes.step3, 2000);
       }
 
-      // Bước 5: Khi cào xong thẻ, nâng nhẹ âm lượng nhạc tình yêu lên ấm áp hơn
+      // Bước 5: Khi cào xong thẻ, nâng nhẹ âm lượng lên ấm áp hơn
       function highlightMusicOnReveal() {
         if (giftAudio && !failedSet.has(giftAudio)) {
-          if (giftAudio.paused) {
-            playWithFade(giftAudio, 0.58, 2000);
-          } else {
-            fadeVolume(giftAudio, 0.58, 2000);
-          }
+          playWithFade(giftAudio, musicPlan.volumes.reveal, 2000);
         }
       }
 
       function toggleMute() {
-        // Nếu Bước 1 bị trình duyệt chặn tự phát mà cô bé bấm nút loa thì phát luôn
         if (!isMuted && currentStage === 'alarm' && alarmAudio && alarmAudio.paused && !failedSet.has(alarmAudio)) {
-          playWithFade(alarmAudio, 0.78, 900);
+          playWithFade(alarmAudio, musicPlan.volumes.step1, 900);
           return false;
         }
         isMuted = !isMuted;
-        [alarmAudio, dawnAudio, giftAudio, birdsAudio].forEach((track) => {
-          if (track) track.muted = isMuted;
+        trackCache.forEach((track) => {
+          track.muted = isMuted;
         });
         return isMuted;
       }
@@ -2754,10 +2982,24 @@
        ========================================================================= */
     let envelopeOpened = false;
 
+    // Xếp lại thứ tự 8 ảnh theo từng khung giờ để mỗi buổi mở ra đều thấy mới mẻ
+    function getSessionPhotos() {
+      const base = PHOTOS.slice(0, 8);
+      const orderByTime = {
+        morning: [0, 1, 2, 3, 4, 5, 6, 7],
+        noon: [2, 5, 0, 7, 4, 1, 6, 3],
+        afternoon: [4, 7, 1, 6, 3, 0, 5, 2],
+        evening: [6, 3, 5, 0, 2, 7, 1, 4],
+        night: [7, 4, 6, 2, 5, 3, 0, 1]
+      };
+      const order = orderByTime[daily.timeSlot] || orderByTime.morning;
+      return order.map((idx) => base[idx]).filter((src) => typeof src === 'string');
+    }
+
     function buildEnvelopePhotoGrid(container) {
       if (!container) return;
       const frag = document.createDocumentFragment();
-      PHOTOS.slice(0, 8).forEach((src, i) => {
+      getSessionPhotos().forEach((src, i) => {
         const cell = document.createElement('div');
         cell.className = 'env-grid-cell';
 
@@ -2861,32 +3103,104 @@
     const giftRevealCard = document.getElementById('gift-reveal-card');
     let polaroidsLaunched = false;
 
+    function getPhotoShowcasePlan(timeSlot) {
+      const isWide = window.innerWidth >= 860;
+
+      // Mỗi buổi có bố cục, điểm xuất phát, nhịp rơi và góc nghiêng riêng biệt
+      const plans = {
+        morning: {
+          delayStep: 160,
+          revealWait: 1450,
+          slots: [
+            { x: 14, y: 12 }, { x: 38, y: 9 }, { x: 63, y: 10 }, { x: 86, y: 13 },
+            { x: 15, y: 88 }, { x: 39, y: 91 }, { x: 62, y: 90 }, { x: 85, y: 87 }
+          ],
+          getStart: () => ({ x: 50, y: 50 }),
+          getAngle: (i) => (i % 2 === 0 ? -1 : 1) * (5 + Math.random() * 11)
+        },
+        noon: {
+          // Rơi từ trên bầu trời xuống xếp thành 2 vòng cung cầu vồng trên & dưới
+          delayStep: 145,
+          revealWait: 1480,
+          slots: [
+            { x: 13, y: 16 }, { x: 37, y: 8 }, { x: 63, y: 8 }, { x: 87, y: 16 },
+            { x: 13, y: 84 }, { x: 37, y: 92 }, { x: 63, y: 92 }, { x: 87, y: 84 }
+          ],
+          getStart: (slot) => ({ x: slot.x, y: -18 }),
+          getAngle: (i) => (i % 2 === 0 ? -4 : 4)
+        },
+        afternoon: {
+          // Trượt ngang từ mép trái (hàng trên) & mép phải (hàng dưới) kèm lật 3D theo dây sóng
+          delayStep: 155,
+          revealWait: 1550,
+          slots: [
+            { x: 15, y: 9 }, { x: 39, y: 15 }, { x: 62, y: 9 }, { x: 85, y: 15 },
+            { x: 85, y: 85 }, { x: 62, y: 91 }, { x: 39, y: 85 }, { x: 15, y: 91 }
+          ],
+          getStart: (slot, i) => ({ x: i < 4 ? -18 : 118, y: slot.y }),
+          getAngle: (i) => (i % 2 === 0 ? -8 : 8)
+        },
+        evening: {
+          // Bung xoáy tròn ánh sao từ tâm ra vòng hào quang ôm quanh thiệp
+          delayStep: 150,
+          revealWait: 1600,
+          slots: isWide
+            ? [
+                { x: 22, y: 12 }, { x: 50, y: 9 }, { x: 78, y: 12 },
+                { x: 10, y: 48 }, { x: 90, y: 48 },
+                { x: 22, y: 88 }, { x: 50, y: 91 }, { x: 78, y: 88 }
+              ]
+            : [
+                { x: 14, y: 14 }, { x: 38, y: 8 }, { x: 62, y: 8 }, { x: 86, y: 14 },
+                { x: 14, y: 86 }, { x: 38, y: 92 }, { x: 62, y: 92 }, { x: 86, y: 86 }
+              ],
+          getStart: () => ({ x: 50, y: 50 }),
+          getAngle: (i) => (i % 2 === 0 ? -7 : 7),
+          getSpinStart: (i) => (i % 2 === 0 ? -170 : 170)
+        },
+        night: {
+          // Bay chậm rãi từ đáy màn hình lên như đèn lồng giấc mơ dịu nhẹ
+          delayStep: 190,
+          revealWait: 1850,
+          slots: [
+            { x: 16, y: 13 }, { x: 39, y: 9 }, { x: 61, y: 12 }, { x: 84, y: 9 },
+            { x: 16, y: 89 }, { x: 39, y: 86 }, { x: 61, y: 91 }, { x: 84, y: 87 }
+          ],
+          getStart: (slot) => ({ x: slot.x, y: 114 }),
+          getAngle: (i) => (i % 2 === 0 ? -4 : 4)
+        }
+      };
+
+      return plans[timeSlot] || plans.morning;
+    }
+
     function launchPolaroids() {
-      if (polaroidsLaunched) return;
+      if (polaroidsLaunched) return 1450;
       polaroidsLaunched = true;
 
-      // 8 vị trí rải đều ở phía trên (4 tấm) và phía dưới (4 tấm) màn hình
-      const slots = [
-        { x: 14, y: 12 },
-        { x: 38, y: 9 },
-        { x: 63, y: 10 },
-        { x: 86, y: 13 },
-        { x: 15, y: 88 },
-        { x: 39, y: 91 },
-        { x: 62, y: 90 },
-        { x: 85, y: 87 }
-      ];
+      const plan = getPhotoShowcasePlan(daily.timeSlot);
+      const list = getSessionPhotos();
 
-      const list = PHOTOS.slice(0, 8);
       list.forEach((src, index) => {
-        const slot = slots[index];
-        const jitterX = (Math.random() - 0.5) * 3.5;
-        const jitterY = (Math.random() - 0.5) * 2.5;
-        const angle = (index % 2 === 0 ? -1 : 1) * (5 + Math.random() * 11);
+        const slot = plan.slots[index] || plan.slots[index % plan.slots.length];
+        const jitterX = daily.timeSlot === 'morning' ? (Math.random() - 0.5) * 3.5 : (Math.random() - 0.5) * 2;
+        const jitterY = daily.timeSlot === 'morning' ? (Math.random() - 0.5) * 2.5 : (Math.random() - 0.5) * 1.6;
+        const angle = plan.getAngle(index);
+        const start = plan.getStart(slot, index);
 
         const frame = document.createElement('div');
         frame.className = 'polaroid';
+        frame.style.left = `${start.x}%`;
+        frame.style.top = `${start.y}%`;
         frame.style.setProperty('--rot', `${angle.toFixed(1)}deg`);
+        if (plan.getSpinStart) {
+          frame.style.setProperty('--spin-start', `${plan.getSpinStart(index)}deg`);
+        }
+
+        const inner = document.createElement('div');
+        inner.className = 'polaroid-inner';
+        inner.style.setProperty('--float-dur', `${(3.8 + (index % 4) * 0.65).toFixed(2)}s`);
+        inner.style.setProperty('--float-delay', `${(-index * 0.55).toFixed(2)}s`);
 
         const photoBox = document.createElement('div');
         photoBox.className = 'polaroid-photo';
@@ -2908,18 +3222,20 @@
           photoBox.appendChild(img);
         }
 
-        frame.appendChild(photoBox);
+        inner.appendChild(photoBox);
+        frame.appendChild(inner);
         polaroidLayer.appendChild(frame);
 
-        // Bay ra từ giữa lần lượt cách nhau ~0,16 giây
         setTimeout(() => {
           requestAnimationFrame(() => {
             frame.style.left = `${slot.x + jitterX}%`;
             frame.style.top = `${slot.y + jitterY}%`;
             frame.classList.add('is-landed');
           });
-        }, index * 160);
+        }, index * plan.delayStep);
       });
+
+      return plan.revealWait;
     }
 
     document.getElementById('btn-open-gift').addEventListener('click', () => {
@@ -2928,12 +3244,12 @@
       ParticleFX.burstCenter(84);
 
       showStep(3);
-      launchPolaroids();
+      const revealWait = launchPolaroids();
 
-      // Hiện nút đọc lời chúc sau khi 8 tấm ảnh polaroid bay ra
+      // Hiện nút đọc lời chúc sau khi 8 tấm ảnh bay ra đúng theo nhịp của từng buổi
       setTimeout(() => {
         giftRevealCard.classList.add('is-shown');
-      }, prefersReducedMotion ? 200 : 1450);
+      }, prefersReducedMotion ? 200 : revealWait);
     });
 
     /* =========================================================================
