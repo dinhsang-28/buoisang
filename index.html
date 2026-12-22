@@ -546,6 +546,153 @@
     .cloud-4::after { width: 34px; height: 34px; top: -14px; right: 16px; }
 
     /* =========================================================================
+       CHÂN TRỜI PHONG CẢNH NHIỀU LỚP & SAO BĂNG BẦU TRỜI
+       ========================================================================= */
+    .scenic-horizon {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: clamp(120px, 23vh, 210px);
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0.72;
+      transition: opacity 2s ease, filter 2.4s ease;
+    }
+
+    .scenic-horizon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .scenic-horizon .hill-back {
+      fill: rgba(24, 30, 78, 0.55);
+      transition: fill 2.8s ease;
+    }
+
+    .scenic-horizon .hill-mid {
+      fill: rgba(18, 22, 62, 0.68);
+      transition: fill 2.8s ease;
+    }
+
+    .scenic-horizon .hill-front {
+      fill: rgba(11, 14, 44, 0.8);
+      transition: fill 2.8s ease;
+    }
+
+    body.theme-morning.phase-dawn .scenic-horizon .hill-back { fill: rgba(178, 128, 176, 0.42); }
+    body.theme-morning.phase-dawn .scenic-horizon .hill-mid { fill: rgba(238, 158, 168, 0.45); }
+    body.theme-morning.phase-dawn .scenic-horizon .hill-front { fill: rgba(255, 206, 152, 0.48); }
+
+    body.theme-morning.phase-day .scenic-horizon .hill-back { fill: rgba(146, 206, 236, 0.48); }
+    body.theme-morning.phase-day .scenic-horizon .hill-mid { fill: rgba(172, 222, 206, 0.5); }
+    body.theme-morning.phase-day .scenic-horizon .hill-front { fill: rgba(255, 238, 194, 0.56); }
+
+    body.theme-noon .scenic-horizon .hill-back { fill: rgba(94, 188, 245, 0.44); }
+    body.theme-noon .scenic-horizon .hill-mid { fill: rgba(148, 224, 216, 0.48); }
+    body.theme-noon .scenic-horizon .hill-front { fill: rgba(255, 242, 198, 0.58); }
+
+    body.theme-afternoon .scenic-horizon .hill-back { fill: rgba(154, 88, 134, 0.44); }
+    body.theme-afternoon .scenic-horizon .hill-mid { fill: rgba(212, 108, 118, 0.48); }
+    body.theme-afternoon .scenic-horizon .hill-front { fill: rgba(124, 58, 96, 0.52); }
+
+    body.theme-evening .scenic-horizon .hill-back { fill: rgba(34, 32, 90, 0.58); }
+    body.theme-evening .scenic-horizon .hill-mid { fill: rgba(26, 24, 72, 0.72); }
+    body.theme-evening .scenic-horizon .hill-front { fill: rgba(16, 15, 52, 0.84); }
+
+    body.theme-night .scenic-horizon .hill-back { fill: rgba(22, 22, 68, 0.58); }
+    body.theme-night .scenic-horizon .hill-mid { fill: rgba(14, 15, 50, 0.74); }
+    body.theme-night .scenic-horizon .hill-front { fill: rgba(8, 10, 34, 0.88); }
+
+    /* Sao băng lấp lánh trên trời đêm (Sáng Bước 0-1, Tối & Đêm khuya) */
+    .shooting-stars {
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 2s ease;
+    }
+
+    body.theme-morning:not(.phase-dawn):not(.phase-day) .shooting-stars,
+    body.theme-evening .shooting-stars,
+    body.theme-night .shooting-stars {
+      opacity: 1;
+    }
+
+    .shooting-star {
+      position: absolute;
+      width: 110px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 250, 225, 0) 0%, rgba(255, 246, 210, 0.95) 100%);
+      box-shadow: 0 0 10px rgba(255, 244, 198, 0.85);
+      opacity: 0;
+      transform: rotate(24deg);
+      animation: shootingStreak var(--sdur, 7.5s) ease-in-out var(--sdelay, 0s) infinite;
+    }
+
+    .shooting-star-1 { top: 11%; left: 8%; --sdur: 7.2s; --sdelay: 1.2s; }
+    .shooting-star-2 { top: 22%; left: 48%; --sdur: 9.4s; --sdelay: 4.5s; }
+    .shooting-star-3 { top: 8%; left: 68%; --sdur: 11s; --sdelay: 7.8s; }
+
+    /* Thanh chấm tiến trình siêu tinh tế ở mép trên giữa */
+    .step-progress {
+      position: fixed;
+      top: max(18px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      z-index: 35;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 252, 248, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 6px 18px rgba(74, 44, 90, 0.14);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.6s ease, visibility 0.6s ease, transform 0.6s ease;
+    }
+
+    .step-progress.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    body.theme-evening .step-progress,
+    body.theme-night .step-progress,
+    body.theme-morning:not(.phase-dawn):not(.phase-day) .step-progress {
+      background: rgba(16, 20, 56, 0.46);
+      border-color: rgba(255, 236, 196, 0.3);
+    }
+
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.48);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .step-dot.is-done {
+      background: rgba(255, 166, 198, 0.85);
+    }
+
+    .step-dot.is-current {
+      width: 22px;
+      background: linear-gradient(90deg, #ff7aa8, #ffc85c);
+      box-shadow: 0 0 10px rgba(255, 152, 178, 0.72);
+    }
+
+    /* =========================================================================
        BƯỚC 3: TẦNG 8 TẤM ẢNH KỶ NIỆM (5 PHONG CÁCH & HIỆU ỨNG THEO TỪNG BUỔI)
        ========================================================================= */
     .polaroid-layer {
@@ -575,6 +722,108 @@
     .polaroid.is-landed {
       opacity: 1;
       transform: translate(-50%, -50%) scale(1) rotate(var(--rot, 0deg));
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .polaroid.is-landed:hover {
+      z-index: 18;
+      transform: translate(-50%, -50%) scale(1.12) rotate(0deg);
+    }
+
+    .polaroid.is-landed:active {
+      transform: translate(-50%, -50%) scale(0.98) rotate(0deg);
+    }
+
+    /* Hộp xem phóng to ảnh kỷ niệm khi chạm vào bất kỳ ảnh nào */
+    .photo-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(14, 10, 32, 0.74);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .photo-lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .lightbox-card {
+      position: relative;
+      width: min(370px, 90vw);
+      padding: 12px 12px 20px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #fffdfb 0%, #fff4f8 100%);
+      border: 2px solid rgba(255, 224, 168, 0.85);
+      box-shadow:
+        0 26px 65px rgba(4, 6, 24, 0.55),
+        0 0 38px rgba(255, 168, 200, 0.35);
+      text-align: center;
+      transform: scale(0.86) translateY(16px);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .photo-lightbox.is-open .lightbox-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .lightbox-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffe2ed 0%, #fff0d1 100%);
+      margin-bottom: 12px;
+    }
+
+    .lightbox-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lightbox-caption {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+      line-height: 1.25;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      background: linear-gradient(135deg, #ff7aa8, #ffc85c);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(74, 44, 90, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    .lightbox-close:hover {
+      transform: scale(1.08);
     }
 
     .polaroid-inner {
@@ -819,19 +1068,55 @@
       pointer-events: auto;
     }
 
-    /* Thẻ kính mờ Glassmorphism */
+    /* Thẻ kính mờ Glassmorphism cao cấp có ánh viền lấp lánh */
     .card {
+      position: relative;
       width: min(420px, 92vw);
       padding: clamp(22px, 5vw, 34px) clamp(20px, 5vw, 30px);
-      border-radius: 28px;
+      border-radius: 30px;
       background: var(--glass-bg);
       border: 1.5px solid var(--glass-border);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(18px) saturate(1.18);
+      -webkit-backdrop-filter: blur(18px) saturate(1.18);
+      box-shadow:
+        var(--glass-shadow),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+        inset 0 -1px 0 rgba(255, 160, 196, 0.22);
       text-align: center;
       transform: translateY(14px) scale(0.97);
       transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 23px;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      pointer-events: none;
+    }
+
+    .card-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 6px auto 14px;
+      width: 68%;
+      font-size: 0.78rem;
+      color: rgba(232, 85, 140, 0.78);
+    }
+
+    .card-divider::before,
+    .card-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 122, 168, 0.55), transparent);
+    }
+
+    .card-night::before {
+      border-color: rgba(255, 236, 198, 0.16);
     }
 
     .step.is-active .card {
@@ -983,24 +1268,41 @@
       color: #fffaf5;
     }
 
-    /* Nút bo tròn gradient hồng-cam và hiệu ứng đập nhẹ */
+    /* Nút bo tròn gradient hồng-cam kèm vệt sáng kính lướt mượt */
     .btn-primary {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 26px;
-      border: none;
+      padding: 13px 28px;
+      border: 1px solid rgba(255, 255, 255, 0.38);
       border-radius: 999px;
       font-family: var(--font-body);
       font-size: clamp(0.95rem, 3.6vw, 1.05rem);
       font-weight: 600;
       color: #ffffff;
-      background: linear-gradient(135deg, #ff7aa8 0%, #ffa07a 55%, #ffc85c 100%);
-      box-shadow: 0 10px 26px rgba(255, 122, 168, 0.42);
+      background: linear-gradient(135deg, #ff6d9f 0%, #ff9975 52%, #ffc85c 100%);
+      box-shadow:
+        0 10px 26px rgba(255, 122, 168, 0.44),
+        inset 0 1px 0 rgba(255, 255, 255, 0.48);
       cursor: pointer;
-      animation: btnPulse 2.2s ease-in-out infinite;
+      animation: btnPulse 2.3s ease-in-out infinite;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: -60%;
+      width: 46%;
+      height: 140%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-24deg);
+      animation: btnShimmer 3.8s ease-in-out infinite;
+      pointer-events: none;
     }
 
     .btn-primary:hover {
@@ -1065,7 +1367,12 @@
       background: transparent;
       cursor: pointer;
       perspective: 960px;
+      animation: envelopeLevitate 3.8s ease-in-out infinite;
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .step.is-opening .envelope-btn {
+      animation: none;
     }
 
     .envelope-btn:hover {
@@ -1273,6 +1580,15 @@
       pointer-events: none;
     }
 
+    .env-seal::after {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 226, 168, 0.72);
+      animation: sealRipple 2.2s ease-out infinite;
+    }
+
     .step.is-opening .env-seal {
       opacity: 0;
       transform: translate(-50%, -50%) scale(1.4);
@@ -1293,12 +1609,24 @@
       animation: btnPulse 2.4s ease-in-out infinite;
     }
 
-    /* --- Bước 1: Báo thức --- */
+    /* --- Bước 1: Báo thức & đồng hồ --- */
+    .step1-icon-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 70px;
+      height: 70px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 220, 152, 0.24) 0%, rgba(255, 122, 168, 0.08) 65%, transparent 100%);
+      box-shadow: 0 0 28px rgba(255, 200, 120, 0.26);
+    }
+
     .bell-icon {
       display: inline-block;
-      font-size: clamp(2.4rem, 9vw, 3.2rem);
+      font-size: clamp(2.35rem, 8.6vw, 3.05rem);
       line-height: 1;
-      margin-bottom: 10px;
       transform-origin: 50% 15%;
       animation: bellSwing 0.9s ease-in-out infinite;
     }
@@ -1310,8 +1638,16 @@
       font-variant-numeric: tabular-nums;
       color: #fff8e8;
       text-shadow: 0 0 24px rgba(255, 200, 92, 0.55);
-      margin-bottom: 12px;
+      margin-bottom: 4px;
       animation: clockShake 0.48s ease-in-out infinite;
+    }
+
+    .alarm-date {
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      opacity: 0.82;
+      margin-bottom: 14px;
     }
 
     .alarm-text {
@@ -1340,23 +1676,51 @@
       line-height: 1.22;
       color: var(--pink-deep);
       text-shadow: 0 2px 12px rgba(255, 255, 255, 0.7);
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     .subtext {
       font-size: clamp(0.94rem, 3.6vw, 1.05rem);
       line-height: 1.6;
       color: var(--purple-text);
-      margin-bottom: 20px;
+      margin-bottom: 22px;
+    }
+
+    .gift-aura {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .gift-aura::before,
+    .gift-aura::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 160, 192, 0.55);
+      animation: sealRipple 2.4s ease-out infinite;
+      pointer-events: none;
+    }
+
+    .gift-aura::after {
+      animation-delay: 1.2s;
+      border-color: rgba(255, 200, 92, 0.58);
     }
 
     .gift-btn {
-      width: 96px;
-      height: 96px;
+      position: relative;
+      z-index: 2;
+      width: 98px;
+      height: 98px;
       border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.85);
-      background: linear-gradient(145deg, rgba(255, 240, 246, 0.9), rgba(255, 236, 198, 0.9));
-      box-shadow: 0 12px 28px rgba(255, 122, 168, 0.32);
+      border: 2.5px solid rgba(255, 255, 255, 0.92);
+      background: linear-gradient(145deg, rgba(255, 240, 246, 0.95), rgba(255, 236, 198, 0.95));
+      box-shadow:
+        0 14px 30px rgba(255, 122, 168, 0.36),
+        inset 0 2px 6px rgba(255, 255, 255, 0.85);
       font-size: 3.1rem;
       display: inline-flex;
       align-items: center;
@@ -1391,28 +1755,56 @@
     .gift-reveal-text {
       font-size: clamp(0.95rem, 3.6vw, 1.05rem);
       font-weight: 500;
-      margin-bottom: 16px;
+      margin-bottom: 6px;
       color: var(--purple-text);
     }
 
-    /* --- Bước 4: Lời chúc buổi sáng --- */
+    .gift-photo-tip {
+      font-size: 0.79rem;
+      color: rgba(122, 68, 120, 0.78);
+      margin-bottom: 16px;
+    }
+
+    /* --- Bước 4: Lời chúc buổi sáng dạng giấy thư tinh tế --- */
     .wish-title {
       font-family: var(--font-display);
       font-size: clamp(1.9rem, 7.8vw, 2.5rem);
       font-weight: 700;
       color: var(--pink);
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85), 0 4px 16px rgba(255, 122, 168, 0.25);
-      margin-bottom: 16px;
+      margin-bottom: 8px;
       line-height: 1.25;
     }
 
+    .wish-paper {
+      position: relative;
+      padding: 16px 16px 14px;
+      margin-bottom: 20px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 246, 250, 0.62) 100%);
+      border: 1px solid rgba(255, 178, 206, 0.45);
+      box-shadow: inset 0 1px 8px rgba(255, 180, 210, 0.14);
+    }
+
+    .wish-paper::before {
+      content: "“";
+      position: absolute;
+      top: -10px;
+      left: 12px;
+      font-family: Georgia, serif;
+      font-size: 2.6rem;
+      line-height: 1;
+      color: rgba(255, 122, 168, 0.36);
+      pointer-events: none;
+    }
+
     .wish-text {
-      min-height: 5.4em;
-      font-size: clamp(0.92rem, 3.6vw, 1.08rem);
-      line-height: 1.62;
+      min-height: 5.2em;
+      font-size: clamp(0.92rem, 3.6vw, 1.06rem);
+      line-height: 1.66;
       font-weight: 500;
       color: var(--purple-text);
-      margin-bottom: 20px;
+      margin-bottom: 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1457,27 +1849,53 @@
     .scratch-box {
       position: relative;
       width: 100%;
-      height: clamp(138px, 25vh, 174px);
-      border-radius: 20px;
+      height: clamp(140px, 25vh, 178px);
+      border-radius: 22px;
       overflow: hidden;
-      box-shadow: inset 0 0 0 2px rgba(255, 200, 92, 0.6), 0 10px 24px rgba(74, 44, 90, 0.14);
-      background: linear-gradient(135deg, #fff6fb 0%, #fff7df 100%);
+      box-shadow:
+        inset 0 0 0 2px rgba(255, 200, 92, 0.68),
+        0 12px 28px rgba(74, 44, 90, 0.16);
+      background: linear-gradient(135deg, #fff5fa 0%, #fff6db 100%);
       margin-bottom: 14px;
+      transition: box-shadow 0.7s ease;
+    }
+
+    .scratch-box.is-revealed {
+      box-shadow:
+        inset 0 0 0 2px rgba(255, 148, 186, 0.8),
+        0 12px 30px rgba(255, 122, 168, 0.28),
+        0 0 26px rgba(255, 204, 112, 0.35);
     }
 
     .voucher-under {
       position: absolute;
       inset: 8px;
       border-radius: 14px;
-      border: 2px dashed rgba(255, 122, 168, 0.55);
-      background: rgba(255, 255, 255, 0.72);
+      border: 2px dashed rgba(255, 122, 168, 0.58);
+      background: rgba(255, 255, 255, 0.82);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 10px 14px;
+      padding: 10px 18px;
       gap: 6px;
     }
+
+    .voucher-under::before,
+    .voucher-under::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff5ea;
+      border: 1.5px solid rgba(255, 140, 178, 0.5);
+      transform: translateY(-50%);
+    }
+
+    .voucher-under::before { left: -10px; }
+    .voucher-under::after { right: -10px; }
 
     .voucher-badge {
       font-size: 0.72rem;
@@ -1666,6 +2084,28 @@
       50% { transform: translateY(-9px) rotate(1.5deg); }
     }
 
+    @keyframes envelopeLevitate {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes sealRipple {
+      0% { transform: scale(0.92); opacity: 0.75; }
+      100% { transform: scale(1.48); opacity: 0; }
+    }
+
+    @keyframes btnShimmer {
+      0%, 62% { left: -60%; }
+      100% { left: 130%; }
+    }
+
+    @keyframes shootingStreak {
+      0%, 72% { transform: translate(0, 0) rotate(24deg) scaleX(0.4); opacity: 0; }
+      78% { opacity: 1; }
+      92% { transform: translate(220px, 98px) rotate(24deg) scaleX(1.1); opacity: 0; }
+      100% { opacity: 0; }
+    }
+
     /* Điều chỉnh cho màn hình điện thoại thấp */
     @media (max-height: 680px) {
       .envelope {
@@ -1715,8 +2155,22 @@
   <div class="sky-layer sky-dawn" aria-hidden="true"></div>
   <div class="sky-layer sky-day" aria-hidden="true"></div>
 
-  <!-- Bầu trời sao (Bước 1) -->
+  <!-- Bầu trời sao & sao băng -->
   <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="shooting-stars" aria-hidden="true">
+    <span class="shooting-star shooting-star-1"></span>
+    <span class="shooting-star shooting-star-2"></span>
+    <span class="shooting-star shooting-star-3"></span>
+  </div>
+
+  <!-- Chân trời đồi núi nhiều lớp mềm mại hài hòa theo từng khung giờ -->
+  <div class="scenic-horizon" aria-hidden="true">
+    <svg viewBox="0 0 1440 240" preserveAspectRatio="none">
+      <path class="hill-back" d="M0,150 C220,76 420,170 690,122 C960,74 1180,154 1440,104 L1440,240 L0,240 Z" />
+      <path class="hill-mid" d="M0,178 C280,118 520,206 840,150 C1100,106 1280,178 1440,144 L1440,240 L0,240 Z" />
+      <path class="hill-front" d="M0,204 C260,162 560,224 910,182 C1160,152 1320,204 1440,186 L1440,240 L0,240 Z" />
+    </svg>
+  </div>
 
   <!-- Mặt trời (Sáng: mọc lên, Trưa: rực rỡ trên cao, Chiều: hoàng hôn dịu nhẹ) -->
   <div class="sun-wrap" aria-hidden="true">
@@ -1744,6 +2198,26 @@
 
   <!-- Tầng chứa 8 tấm ảnh polaroid (Bước 3 trở đi) -->
   <div class="polaroid-layer" id="polaroid-layer" aria-hidden="true"></div>
+
+  <!-- Thanh chấm tiến trình tinh tế ở mép trên giữa -->
+  <div class="step-progress" id="step-progress" aria-hidden="true">
+    <span class="step-dot" data-step="1"></span>
+    <span class="step-dot" data-step="2"></span>
+    <span class="step-dot" data-step="3"></span>
+    <span class="step-dot" data-step="4"></span>
+    <span class="step-dot" data-step="5"></span>
+  </div>
+
+  <!-- Hộp xem phóng to ảnh kỷ niệm khi chạm vào 1 trong 8 ảnh -->
+  <div class="photo-lightbox" id="photo-lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh kỷ niệm">
+    <div class="lightbox-card">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Đóng ảnh">✕</button>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="Ảnh kỷ niệm phóng to" />
+      </div>
+      <p class="lightbox-caption" id="lightbox-caption">Kỷ niệm dễ thương của tụi mình 💗</p>
+    </div>
+  </div>
 
   <!-- Nút bật/tắt âm thanh cố định góc trên phải (hiện sau Bước 1) -->
   <button
@@ -1804,8 +2278,11 @@
   <section class="step" id="step-1" aria-label="Nhắc nhở theo khung giờ">
     <div class="card card-night">
       <div class="context-badge" id="step1-badge">💌 Lời chúc tui dành cho cô bé dễ thương của tui mỗi ngày</div>
-      <div class="bell-icon" id="step1-icon" aria-hidden="true">🔔</div>
+      <div class="step1-icon-wrap" aria-hidden="true">
+        <div class="bell-icon" id="step1-icon">🔔</div>
+      </div>
       <div class="alarm-clock" id="alarm-clock" aria-label="Đồng hồ hiện tại">06:00</div>
+      <div class="alarm-date" id="alarm-date">Hôm nay thật đẹp</div>
       <p class="alarm-text" id="alarm-text">Có ai đó đang réo cô bé dậy nè…</p>
       <button type="button" class="btn-primary" id="btn-stop-alarm">
         ⏰ Tắt báo thức
@@ -1818,15 +2295,18 @@
     <div class="card dawn-card" id="dawn-card">
       <div class="context-badge" id="step2-badge">💌 Lời chúc tui dành cho cô bé dễ thương của tui mỗi ngày</div>
       <h1 class="headline" id="dawn-headline">Chào buổi sáng, cô bé của tui!</h1>
+      <div class="card-divider" aria-hidden="true">✦ 💗 ✦</div>
       <p class="subtext" id="dawn-subtext">Tui để quên một món quà ở đây, mở thử đi nha 👇</p>
-      <button
-        type="button"
-        class="gift-btn"
-        id="btn-open-gift"
-        aria-label="Mở hộp quà"
-      >
-        🎁
-      </button>
+      <div class="gift-aura">
+        <button
+          type="button"
+          class="gift-btn"
+          id="btn-open-gift"
+          aria-label="Mở hộp quà"
+        >
+          🎁
+        </button>
+      </div>
     </div>
   </section>
 
@@ -1834,6 +2314,7 @@
   <section class="step" id="step-3" aria-label="Mở quà kỷ niệm">
     <div class="card gift-reveal-card" id="gift-reveal-card">
       <p class="gift-reveal-text" id="gift-reveal-text">Kỷ niệm bay ra hết rồi nè, còn lời nhắn của tui nữa đó ✨</p>
+      <p class="gift-photo-tip">Chạm vào từng tấm ảnh để xem rõ hơn nha 💕</p>
       <button type="button" class="btn-primary" id="btn-open-wish">
         💌 Đọc lời chúc hôm nay
       </button>
@@ -1845,11 +2326,14 @@
     <div class="card">
       <div class="context-badge" id="step4-badge">💌 Lời chúc tui dành cho cô bé dễ thương của tui mỗi ngày</div>
       <h2 class="wish-title" id="wish-title">Lời chúc buổi sáng thứ 1</h2>
-      <p class="wish-text">
-        <span>
-          <span id="wish-typed"></span><span class="wish-cursor" id="wish-cursor" aria-hidden="true"></span>
-        </span>
-      </p>
+      <div class="card-divider" aria-hidden="true">✦ ✨ ✦</div>
+      <div class="wish-paper">
+        <p class="wish-text">
+          <span>
+            <span id="wish-typed"></span><span class="wish-cursor" id="wish-cursor" aria-hidden="true"></span>
+          </span>
+        </p>
+      </div>
       <div class="wish-next-wrap" id="wish-next-wrap">
         <button type="button" class="btn-primary" id="btn-to-scratch">
           Còn một bất ngờ cuối nữa 🎟️
@@ -1862,7 +2346,7 @@
   <section class="step" id="step-5" aria-label="Thẻ cào may mắn">
     <div class="card">
       <h2 class="scratch-title" id="scratch-title">Thẻ cào may mắn hôm nay</h2>
-      <div class="scratch-box">
+      <div class="scratch-box" id="scratch-box">
         <div class="voucher-under">
           <span class="voucher-badge">Voucher tình yêu</span>
           <p class="voucher-text" id="voucher-text"></p>
@@ -2464,6 +2948,7 @@
 
       return {
         timeSlot: ctx.timeSlot,
+        dayOfWeek: ctx.dayOfWeek,
         dayType: ctx.dayType,
         previewHour: ctx.previewHour,
         dayNumber,
@@ -2744,6 +3229,34 @@
         startLoop();
       }
 
+      // Bắn vài hạt tim / sao lấp lánh ngay tại vị trí chạm tay
+      function burstAt(x, y, count = 7) {
+        if (prefersReducedMotion) return;
+        for (let i = 0; i < count; i++) {
+          const isEmoji = i % 2 === 0;
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 75 + Math.random() * 145;
+          particles.push({
+            mode: 'burst',
+            kind: isEmoji ? 'emoji' : 'confetti',
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 65,
+            gravity: 240,
+            drag: 0.96,
+            size: isEmoji ? 14 + Math.random() * 7 : 5 + Math.random() * 4,
+            color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+            emoji: EMOJIS[Math.floor(Math.random() * EMOJIS.length)],
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 6,
+            life: 0.95,
+            decay: 0.95 + Math.random() * 0.45
+          });
+        }
+        startLoop();
+      }
+
       // Mưa tim và hoa rơi liên tục, nhẹ nhàng lắc lư theo gió từ trên màn hình xuống
       function startHeartFlowerRain() {
         rainActive = true;
@@ -2883,7 +3396,7 @@
         }
       }
 
-      return { burstCenter, startHeartFlowerRain };
+      return { burstCenter, burstAt, startHeartFlowerRain };
     })();
 
     /* =========================================================================
@@ -2898,10 +3411,22 @@
       5: document.getElementById('step-5')
     };
 
+    const stepProgressEl = document.getElementById('step-progress');
+    const stepDotEls = stepProgressEl ? Array.from(stepProgressEl.querySelectorAll('.step-dot')) : [];
+
     function showStep(stepNumber) {
       Object.keys(steps).forEach((key) => {
         steps[key].classList.toggle('is-active', Number(key) === stepNumber);
       });
+
+      if (stepProgressEl) {
+        stepProgressEl.classList.toggle('is-visible', stepNumber >= 1);
+        stepDotEls.forEach((dot) => {
+          const dotStep = Number(dot.dataset.step);
+          dot.classList.toggle('is-current', dotStep === stepNumber);
+          dot.classList.toggle('is-done', dotStep < stepNumber);
+        });
+      }
     }
 
     // Tạo bầu trời sao nhấp nháy (dùng cho Buổi sáng Bước 1, hoàng hôn nhẹ và toàn bộ Buổi tối)
@@ -3050,11 +3575,14 @@
        BƯỚC 1 -> BƯỚC 2: TẮT BÁO THỨC, ĐÓN BÌNH MINH & PHÁT NHẠC PIANO
        ========================================================================= */
     const alarmClockEl = document.getElementById('alarm-clock');
+    const alarmDateEl = document.getElementById('alarm-date');
     const audioToggleBtn = document.getElementById('audio-toggle');
     const dawnCard = document.getElementById('dawn-card');
     let clockTimer = null;
 
-    // Hiển thị đúng giờ hiện tại theo thiết bị (hoặc giờ xem thử khi dùng ?time=/?hour= ở local)
+    const DAY_LABELS_VI = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+
+    // Hiển thị đúng giờ & ngày hiện tại theo thiết bị (hoặc giờ/thứ xem thử khi dùng URL local)
     function updateAlarmClock() {
       const now = new Date();
       const displayHour = daily.previewHour !== null ? daily.previewHour : now.getHours();
@@ -3063,6 +3591,13 @@
       const mm = String(displayMinute).padStart(2, '0');
       alarmClockEl.textContent = `${hh}:${mm}`;
       alarmClockEl.setAttribute('aria-label', `${displayHour} giờ ${displayMinute} phút`);
+
+      if (alarmDateEl) {
+        const dayName = DAY_LABELS_VI[daily.dayOfWeek] || DAY_LABELS_VI[now.getDay()];
+        const dd = String(now.getDate()).padStart(2, '0');
+        const mo = String(now.getMonth() + 1).padStart(2, '0');
+        alarmDateEl.textContent = `${dayName}, ngày ${dd}/${mo}`;
+      }
     }
 
     function initAlarmClock() {
@@ -3224,6 +3759,25 @@
 
         inner.appendChild(photoBox);
         frame.appendChild(inner);
+
+        // Chạm vào bất kỳ ảnh kỷ niệm nào để phóng to xem rõ hơn
+        if (src && typeof src === 'string' && src.trim()) {
+          frame.setAttribute('role', 'button');
+          frame.setAttribute('tabindex', '0');
+          frame.setAttribute('aria-label', `Xem phóng to ảnh kỷ niệm ${index + 1}`);
+          const openThisPhoto = (e) => {
+            e.stopPropagation();
+            openPhotoLightbox(src.trim(), index);
+          };
+          frame.addEventListener('click', openThisPhoto);
+          frame.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openThisPhoto(e);
+            }
+          });
+        }
+
         polaroidLayer.appendChild(frame);
 
         setTimeout(() => {
@@ -3434,6 +3988,8 @@
       }
     }
 
+    const scratchBoxEl = document.getElementById('scratch-box');
+
     function revealScratchCard() {
       if (scratchRevealed) return;
       scratchRevealed = true;
@@ -3441,6 +3997,7 @@
       lastPoint = null;
 
       scratchCanvas.classList.add('is-revealed');
+      if (scratchBoxEl) scratchBoxEl.classList.add('is-revealed');
       scratchHint.classList.add('is-hidden');
       finalMessages.classList.add('is-visible');
 
@@ -3511,12 +4068,72 @@
       });
     }
 
+    /* =========================================================================
+       XEM PHÓNG TO ẢNH KỶ NIỆM (LIGHTBOX) & HIỆU ỨNG CHẠM NỞ TIM / SAO
+       ========================================================================= */
+    const photoLightbox = document.getElementById('photo-lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxCloseBtn = document.getElementById('lightbox-close');
+
+    const PHOTO_CAPTIONS = [
+      'Cô bé dễ thương nhất trong mắt tui 💗',
+      'Nụ cười làm sáng cả một ngày của tui ✨',
+      'Khoảnh khắc nhỏ xinh tui luôn giữ kỹ 🌸',
+      'Cô giáo nhỏ nhắn xinh xắn của tui đó 🎀',
+      'Mỗi lần nhìn là thấy vui liền luôn 💛',
+      'Dễ thương cỡ này ai mà chịu nổi đây 🥰',
+      'Kỷ niệm ngọt ngào tui thương hoài 🌷',
+      'Bức ảnh nạp 100% năng lượng cho tui 💖'
+    ];
+
+    function openPhotoLightbox(src, index) {
+      if (!photoLightbox || !lightboxImg) return;
+      lightboxImg.src = src;
+      if (lightboxCaption) {
+        lightboxCaption.textContent = PHOTO_CAPTIONS[index % PHOTO_CAPTIONS.length];
+      }
+      photoLightbox.classList.add('is-open');
+    }
+
+    function closePhotoLightbox() {
+      if (!photoLightbox) return;
+      photoLightbox.classList.remove('is-open');
+    }
+
+    if (lightboxCloseBtn) {
+      lightboxCloseBtn.addEventListener('click', closePhotoLightbox);
+    }
+    if (photoLightbox) {
+      photoLightbox.addEventListener('click', (e) => {
+        if (e.target === photoLightbox) closePhotoLightbox();
+      });
+    }
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && photoLightbox && photoLightbox.classList.contains('is-open')) {
+        closePhotoLightbox();
+      }
+    });
+
+    // Chạm hoặc bấm ở bất kỳ đâu trên màn hình đều nở nhẹ vài hạt sao / tim lấp lánh
+    function initTouchSparkles() {
+      let lastSparkle = 0;
+      window.addEventListener('pointerdown', (e) => {
+        if (e.target && e.target.id === 'scratch-canvas') return;
+        const now = performance.now();
+        if (now - lastSparkle < 160) return;
+        lastSparkle = now;
+        ParticleFX.burstAt(e.clientX, e.clientY, 6);
+      });
+    }
+
     // Khởi tạo giao diện theo khung giờ, bầu trời sao, đom đóm, phong bì 8 ảnh, đồng hồ và tải trước ảnh
     applyTimeTheme();
     initStars();
     initFireflies();
     initEnvelopePhotos();
     initAlarmClock();
+    initTouchSparkles();
     preloadPhotos();
   </script>
 </body>
